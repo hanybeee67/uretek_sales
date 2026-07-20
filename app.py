@@ -177,7 +177,7 @@ HTML_TEMPLATE = """
                     <p class="lead">URETEK GEOPLUS<sup>®</sup>는 이탈리아 파도바 대학교(University of Padua)와 네덜란드 델프트 공과대학교(TU Delft)가 실증한 팽창성 폴리머 심층주입공법입니다. 건물 사용을 중단하지 않고, 최대 팽창력 10,000&nbsp;kPa의 힘으로 침하된 기초를 정밀하게 원상복원합니다.</p>
                     <div class="hero-chip-row">
                         <span class="hero-chip"><i class="bi bi-lightning-charge-fill"></i>당일 시공 · 즉시 하중지지</span>
-                        <span class="hero-chip"><i class="bi bi-volume-mute-fill"></i>무진동 · 무소음 · 직경 20mm 미세천공</span>
+                        <span class="hero-chip"><i class="bi bi-volume-mute-fill"></i>무진동 · 무소음 · 직경 16mm 미세천공</span>
                         <span class="hero-chip"><i class="bi bi-graph-up"></i>50년 크리프 변형률 1% 미만</span>
                     </div>
                     <div class="d-flex flex-wrap gap-3 mt-4">
@@ -196,11 +196,11 @@ HTML_TEMPLATE = """
                         </div>
                         <div class="stat-grid">
                             <div class="stat-mini"><div class="num">150~300<span style="font-size:.7rem;">kg/㎥</span></div><div class="lbl">경화 후 비중 (물보다 3~6배 가벼움)</div></div>
-                            <div class="stat-mini"><div class="num">30~120<span style="font-size:.7rem;">초</span></div><div class="lbl">주입 후 완전 경화 시간</div></div>
+                            <div class="stat-mini"><div class="num">15<span style="font-size:.7rem;">분</span></div><div class="lbl">주입 후 강도 90% 도달 시간</div></div>
                             <div class="stat-mini"><div class="num">10⁻⁸<span style="font-size:.7rem;">m/s</span></div><div class="lbl">투수계수 (점토 수준 차수 성능)</div></div>
                             <div class="stat-mini"><div class="num">1975<span style="font-size:.7rem;">년~</span></div><div class="lbl">최초 시공 이후 50년간 성능 추적</div></div>
                         </div>
-                        <div class="source-tag"><i class="bi bi-patch-check-fill"></i>출처: Uretek Geoplus 기술문서(Padua Univ.), TU Delft van Reenen(2006) 실증연구</div>
+                        <div class="source-tag"><i class="bi bi-patch-check-fill"></i>출처: URETEK KOREA 공법 시방서(2024), Uretek Geoplus 기술문서(Padua Univ.), TU Delft van Reenen(2006) 실증연구</div>
                     </div>
                 </div>
             </div>
@@ -230,7 +230,7 @@ HTML_TEMPLATE = """
                             <td>착공 준비</td>
                             <td>대형 굴착 및 가시설 필요</td>
                             <td>천공 및 배합 플랜트 필요</td>
-                            <td class="win">직경 12~20mm 미세천공, 1m 간격</td>
+                            <td class="win">직경 16mm 미세천공, 1.2~2.0m 격자 간격</td>
                         </tr>
                         <tr>
                             <td>시공 중 진동·소음</td>
@@ -248,24 +248,24 @@ HTML_TEMPLATE = """
                             <td>하중지지 개시 시점</td>
                             <td>구조체 완성 후</td>
                             <td>수일~수주 양생 후</td>
-                            <td class="win">주입 30~120초 후 즉시</td>
+                            <td class="win">반응 즉시 개시 · 15분 내 강도 90%</td>
                         </tr>
                         <tr>
                             <td>변위 제어</td>
                             <td>사후 확인</td>
                             <td>예측 어려움</td>
-                            <td class="win">레이저 센서 실시간 0.1mm 단위 모니터링</td>
+                            <td class="win">레이저 센서 실시간 모니터링 (변화 1.0~2.0mm 시 안정화 판단)</td>
                         </tr>
                         <tr>
                             <td>1일 시공 능력(팀당)</td>
                             <td>수 미터 수준</td>
                             <td>현장 조건에 따라 상이</td>
-                            <td class="win">기초 하부 3m 깊이 기준 약 10m/일</td>
+                            <td class="win">준비~경화까지 단 몇 시간 내 완료</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="text-end mt-2"><span class="text-muted" style="font-size:.76rem;">출처: Uretek Geoplus 기술문서 Part 1-a·c, TU Delft van Reenen(2006) 3.1장</span></div>
+            <div class="text-end mt-2"><span class="text-muted" style="font-size:.76rem;">출처: URETEK KOREA 공법 시방서(2024) 2-2·2-4·2-6항, TU Delft van Reenen(2006) 3.1장</span></div>
         </div>
     </section>
 
@@ -275,7 +275,7 @@ HTML_TEMPLATE = """
             <div class="section-head">
                 <div class="eyebrow mb-2">HOW IT WORKS</div>
                 <h2>3단계로 끝나는 심층주입 공법</h2>
-                <p class="muted mt-2">천공 → 주입 → 리프팅. 한 개 시공팀이 하루 안에 기초 하부 3m 깊이까지 처리할 수 있습니다.</p>
+                <p class="muted mt-2">천공 → 주입 → 리프팅. 준비 시간부터 경화까지 단 몇 시간 안에 전 과정이 완료됩니다.</p>
             </div>
             <div class="row g-4 mb-5">
                 <div class="col-md-4">
@@ -283,7 +283,7 @@ HTML_TEMPLATE = """
                         <div class="step-num">01</div>
                         <div class="step-icon"><i class="bi bi-tools"></i></div>
                         <h5>정밀 천공</h5>
-                        <p class="muted mb-0" style="font-size:.9rem;">기초 구조물에 직경 12~20mm의 미세 홀을 1m 간격으로 천공하고 주입관을 삽입합니다. 구조체 손상을 최소화하는 크기입니다.</p>
+                        <p class="muted mb-0" style="font-size:.9rem;">기초 구조물에 햄머드릴로 직경 16mm 홀을 천공하고 동파이프(Φ12.7mm) 주입관을 삽입합니다. 지반강화 지점은 1.2~2.0m 격자 간격으로 천공합니다.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -291,7 +291,7 @@ HTML_TEMPLATE = """
                         <div class="step-num">02</div>
                         <div class="step-icon"><i class="bi bi-droplet-half"></i></div>
                         <h5>팽창성 수지 주입</h5>
-                        <p class="muted mb-0" style="font-size:.9rem;">2액형 폴리머가 배합 5~10초 후 발열 반응을 시작, 30~120초 내 액체에서 고체로 상태 변화하며 원 부피의 3~6배(무구속 조건 최대 30배)까지 팽창합니다.</p>
+                        <p class="muted mb-0" style="font-size:.9rem;">고밀도 폴리우레탄 물질이 주입 수초 이내 반응·팽창을 시작해 15분 이내 강도의 90%까지 양생됩니다. 유체 부피의 최대 20배까지 팽창하며 공극을 채웁니다.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -299,7 +299,7 @@ HTML_TEMPLATE = """
                         <div class="step-num">03</div>
                         <div class="step-icon"><i class="bi bi-rulers"></i></div>
                         <h5>실시간 리프팅 제어</h5>
-                        <p class="muted mb-0" style="font-size:.9rem;">구조물에 고정된 레이저 센서로 상승 변위를 실시간 측정하며, 목표 높이에 도달할 때까지 주입량을 정밀 제어합니다.</p>
+                        <p class="muted mb-0" style="font-size:.9rem;">구조물에 고정된 레이저 계측기로 상승 변위를 실시간 측정하며, 변화량이 1.0~2.0mm 발생하면 안정화로 판단해 목표 높이까지 주입량을 정밀 제어합니다.</p>
                     </div>
                 </div>
             </div>
@@ -402,7 +402,7 @@ HTML_TEMPLATE = """
                         <div class="proof-stat"><span>50년 후 예상 크리프 (100 kPa 하중)</span><span class="v">1% 미만</span></div>
                         <div class="proof-stat"><span>50년 후 예상 크리프 (500 kPa 하중)</span><span class="v">4% 미만</span></div>
                         <div class="proof-stat"><span>지반 강성 변화</span><span class="v">유의미한 변화 없음(안정)</span></div>
-                        <div class="cite">3개 실물 테스트베드(장기/단기/기준) 구축, 동적관입시험·CPT·굴착단면분석·크리프시험으로 교차검증. <br>출처: "Uretek Deep Injection Method" M.Sc. Thesis, TU Delft, 2006.</div>
+                        <div class="cite">3개 실물 테스트베드(장기/단기/기준) 구축, Dynamic Penetrometer Test(DPT, 동적관입시험)·굴착단면분석·크리프시험으로 교차검증. <br>출처: "Uretek Deep Injection Method" M.Sc. Thesis, TU Delft, 2006.</div>
                     </div>
                 </div>
             </div>
@@ -573,6 +573,7 @@ HTML_TEMPLATE = """
                 <div class="col-lg-4">
                     <h6>참고 문헌</h6>
                     <div class="footer-src-list">
+                        · "URETEK공법 시방서", URETEK KOREA Co., Ltd., 2024.<br>
                         · "Uretek Geoplus – Technical notes and laboratory test results", Uretek Technical Staff & University of Padua IMAGE Dept.<br>
                         · R. van Reenen, "Uretek Deep Injection Method – Lifting of settled foundations: Analysis of full scale test results", M.Sc. Thesis, TU Delft, 2006.
                     </div>
@@ -767,8 +768,8 @@ def diagnostic():
     })
 
     mechanism_report.append({
-        "text": "동적관입시험(Dynamic Sounding) 및 콘관입시험(CPT)을 주입 전·후로 비교한 통계 분석(paired t-Test) 결과, 원지반 자체의 강성·강도는 유의미하게 변하지 않았습니다. 이는 수지의 에너지가 지반을 다지는 데 쓰이기보다 침하된 구조물을 들어올리는 데 집중된다는 것을 의미하며, 기존 구조물의 하중 분포를 교란하지 않고 안전하게 복원할 수 있음을 뒷받침합니다.",
-        "src": "출처: TU Delft, van Reenen(2006) 6장 (7개 현장 t-Test 검증)"
+        "text": "물질 주입 전·후 Dynamic Penetrometer Test(DPT, 동적관입시험)로 원지반의 강성·강도 변화를 비교 검증합니다. 실증실험에서는 유의미한 변화가 나타나지 않았는데, 이는 수지의 에너지가 지반을 다지는 데 쓰이기보다 침하된 구조물을 들어올리는 데 집중된다는 것을 의미하며, 기존 구조물의 하중 분포를 교란하지 않고 안전하게 복원할 수 있음을 뒷받침합니다.",
+        "src": "출처: URETEK KOREA 공법 시방서(2024) 2-7항, TU Delft van Reenen(2006) 6장"
     })
 
     # 3. 실증 데이터 기반 장기 안정성 지표 (부하 조건에 따라 분기)
@@ -787,12 +788,12 @@ def diagnostic():
         ]
     field_validation.append({"label": "목표 리프팅 높이", "value": f"{settlement:.0f} mm"})
 
-    # 4. 시공 계획 참고 정보 (실증실험 및 시공 매뉴얼 기반 고정값)
+    # 4. 시공 계획 참고 정보 (URETEK KOREA 공법 시방서 2024, 2-2·2-4·2-5항 기준 고정값)
     construction_info = [
-        {"label": "천공 직경", "value": "12 ~ 20 mm"},
-        {"label": "주입 간격", "value": "1 m 간격"},
-        {"label": "팀당 1일 시공량", "value": "약 10 m (깊이 3m 기준)"},
-        {"label": "반응 개시 / 완전 경화", "value": "5~10초 / 30~120초"},
+        {"label": "천공 직경", "value": "16 mm (햄머드릴)"},
+        {"label": "천공 간격", "value": "1.2 ~ 2.0 m (격자형)"},
+        {"label": "주입관 관입 깊이", "value": "표준 1,000mm (최대 9m)"},
+        {"label": "반응 개시 / 강도 90% 도달", "value": "수초 이내 / 15분 이내"},
     ]
 
     # 5. 데이터베이스에서 분류 일치 실적 필터링
