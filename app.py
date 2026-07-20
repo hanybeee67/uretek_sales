@@ -23,149 +23,696 @@ HTML_TEMPLATE = """
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>URETEK GEOPLUS - B2B 기술 제안 플랫폼</title>
-    <!-- 부트스트랩을 활용한 반응형 프레임워크 구축 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URETEK GEOPLUS® | 무굴착 지반 침하 복원 & 리프팅 공법</title>
+    <meta name="description" content="이탈리아 파도바 대학교, 네덜란드 델프트 공과대학교가 검증한 팽창성 폴리머 심층주입공법 URETEK GEOPLUS®. 굴착 없이 하루 만에 침하된 기초를 복원합니다.">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <style>
-        body { background-color: #f4f6f9; font-family: 'Malgun Gothic', sans-serif; color: #333; }
-        .navbar-uretek { background-color: #0b3c5d; color: white; }
-        .card-custom { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); background-color: white; }
-        .btn-uretek { background-color: #ef5b25; color: white; font-weight: bold; border-radius: 8px; }
-        .btn-uretek:hover { background-color: #d44d1d; color: white; }
-        .result-box { background-color: #f8f9fa; border-left: 5px solid #0b3c5d; border-radius: 4px; padding: 15px; }
-        .badge-custom { background-color: #328cc1; color: white; font-size: 0.85rem; padding: 6px 10px; border-radius: 20px; }
+        :root{
+            --navy:#0b2545; --navy-2:#123a68; --navy-deep:#071a30;
+            --orange:#ef5b25; --orange-dark:#d44d1d; --orange-soft:#fff1ea;
+            --ink:#16212e; --muted:#5b6b7c; --line:#e7ebf1; --bg:#f5f7fa;
+            --ok:#1a8a5f;
+        }
+        *{box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{background:var(--bg); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif; color:var(--ink); line-height:1.6;}
+        .eyebrow{letter-spacing:.14em; text-transform:uppercase; font-size:.75rem; font-weight:700; color:var(--orange);}
+        h1,h2,h3,h4{font-weight:800; letter-spacing:-0.02em;}
+        .section{padding:88px 0;}
+        .section-head{max-width:640px; margin-bottom:48px;}
+        .section-head.center{max-width:680px; margin-left:auto; margin-right:auto; text-align:center;}
+        .muted{color:var(--muted);}
+
+        /* NAV */
+        .navbar-uretek{background:rgba(11,37,69,.96); backdrop-filter:blur(6px); position:sticky; top:0; z-index:1000;}
+        .navbar-uretek .brand-mark{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:1.15rem;}
+        .navbar-uretek .brand-mark .dot{width:10px;height:10px;border-radius:3px;background:var(--orange);}
+        .nav-link-u{color:rgba(255,255,255,.78)!important; font-weight:600; font-size:.92rem; padding:.5rem .9rem!important;}
+        .nav-link-u:hover{color:#fff!important;}
+        .btn-cta{background:var(--orange); color:#fff; font-weight:700; border-radius:999px; padding:.55rem 1.3rem; border:none; white-space:nowrap;}
+        .btn-cta:hover{background:var(--orange-dark); color:#fff;}
+        .btn-ghost-light{border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:.55rem 1.3rem; font-weight:600; background:transparent;}
+        .btn-ghost-light:hover{background:rgba(255,255,255,.1); color:#fff;}
+
+        /* HERO */
+        .hero{background:radial-gradient(1100px 520px at 85% -10%, #163f74 0%, var(--navy) 45%, var(--navy-deep) 100%); color:#fff; padding:96px 0 72px;}
+        .hero h1{font-size:clamp(2.1rem, 4vw, 3.1rem); line-height:1.22;}
+        .hero .lead{color:rgba(255,255,255,.82); font-size:1.12rem; max-width:560px;}
+        .hero-chip-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+        .hero-chip{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:.4rem .9rem; font-size:.82rem; font-weight:600; color:#fff;}
+        .hero-chip i{color:var(--orange); margin-right:6px;}
+        .stat-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:28px; backdrop-filter:blur(10px);}
+        .stat-big{font-size:2.6rem; font-weight:800; color:#fff; line-height:1;}
+        .stat-big small{font-size:1.1rem; font-weight:700; color:var(--orange);}
+        .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;}
+        .stat-mini{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:14px 16px;}
+        .stat-mini .num{font-size:1.35rem; font-weight:800; color:#fff;}
+        .stat-mini .lbl{font-size:.76rem; color:rgba(255,255,255,.65); font-weight:600;}
+        .source-tag{display:inline-flex; align-items:center; gap:6px; font-size:.72rem; color:rgba(255,255,255,.55); margin-top:18px;}
+
+        /* WHY / COMPARISON */
+        .compare-table{width:100%; border-collapse:separate; border-spacing:0; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(15,30,60,.06);}
+        .compare-table th, .compare-table td{padding:16px 18px; font-size:.92rem; border-bottom:1px solid var(--line);}
+        .compare-table thead th{background:var(--navy); color:#fff; font-weight:700; font-size:.85rem;}
+        .compare-table th:first-child, .compare-table td:first-child{text-align:left; font-weight:700; color:var(--ink); width:26%;}
+        .compare-table td{text-align:center; color:var(--muted);}
+        .compare-table td.win{color:var(--ok); font-weight:700; background:#f2fbf7;}
+        .compare-table tr:last-child td{border-bottom:none;}
+        .compare-table .col-u{color:var(--orange);}
+
+        /* HOW IT WORKS */
+        .step-card{background:#fff; border-radius:20px; padding:28px 26px; height:100%; box-shadow:0 8px 24px rgba(15,30,60,.05); border:1px solid var(--line); position:relative;}
+        .step-num{position:absolute; top:20px; right:22px; font-size:2.2rem; font-weight:800; color:var(--line);}
+        .step-icon{width:52px; height:52px; border-radius:14px; background:var(--orange-soft); color:var(--orange); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:18px;}
+
+        .mech-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; height:100%;}
+        .mech-card .tag{display:inline-block; font-size:.72rem; font-weight:700; padding:.25rem .7rem; border-radius:999px; margin-bottom:10px;}
+        .tag-granular{background:#eef4ff; color:#2a5fd8;}
+        .tag-cohesive{background:#fdf1e7; color:var(--orange-dark);}
+
+        .diagram-wrap{background:#fff; border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:0 10px 30px rgba(15,30,60,.06);}
+
+        /* PROOF */
+        .proof-card{background:#fff; border-radius:20px; padding:30px; height:100%; border:1px solid var(--line); box-shadow:0 8px 24px rgba(15,30,60,.05);}
+        .proof-card .inst{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+        .inst-badge{width:44px; height:44px; border-radius:12px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; flex-shrink:0;}
+        .inst-name{font-weight:800; font-size:.98rem; line-height:1.25;}
+        .inst-loc{font-size:.76rem; color:var(--muted); font-weight:600;}
+        .proof-stat{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px dashed var(--line); font-size:.88rem;}
+        .proof-stat:last-of-type{border-bottom:none;}
+        .proof-stat .v{font-weight:800; color:var(--navy);}
+        .cite{font-size:.74rem; color:var(--muted); margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+
+        /* DIAGNOSIS TOOL */
+        .diag-wrap{background:#fff; border-radius:24px; box-shadow:0 20px 60px rgba(15,30,60,.1); overflow:hidden; border:1px solid var(--line);}
+        .diag-side{background:linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 100%); color:#fff; padding:36px 32px;}
+        .diag-form{padding:36px 32px;}
+        .step-label{font-size:.78rem; font-weight:700; color:var(--orange); letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px;}
+        .choice-card{border:2px solid var(--line); border-radius:14px; padding:14px 14px; cursor:pointer; height:100%; transition:.15s; background:#fff;}
+        .choice-card:hover{border-color:#c9d3e0;}
+        .choice-card.active{border-color:var(--orange); background:var(--orange-soft);}
+        .choice-card i{font-size:1.35rem; color:var(--navy);}
+        .choice-card.active i{color:var(--orange);}
+        .choice-card .ct{font-weight:700; font-size:.9rem; margin-top:6px;}
+        .choice-card .cd{font-size:.74rem; color:var(--muted); margin-top:2px;}
+        .toggle-row{display:flex; align-items:center; justify-content:space-between; border:2px solid var(--line); border-radius:14px; padding:16px 18px;}
+        .form-switch .form-check-input{width:2.6em; height:1.4em;}
+        .form-check-input:checked{background-color:var(--orange); border-color:var(--orange);}
+
+        .result-metric{background:#f8f9fc; border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+        .result-metric .lbl{font-size:.76rem; color:var(--muted); font-weight:700; margin-bottom:4px;}
+        .result-metric .val{font-size:1.2rem; font-weight:800; color:var(--navy);}
+        .bar-track{height:8px; background:var(--line); border-radius:99px; margin-top:8px; overflow:hidden;}
+        .bar-fill{height:100%; background:linear-gradient(90deg, var(--orange), var(--orange-dark)); border-radius:99px;}
+
+        .note-card{background:#f8f9fc; border-left:4px solid var(--navy); border-radius:8px; padding:14px 16px; font-size:.9rem; margin-bottom:10px; color:var(--ink);}
+        .note-card .src{display:block; font-size:.72rem; color:var(--muted); margin-top:6px;}
+
+        .case-item{border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px; background:#fff;}
+        .case-item:hover{border-color:var(--orange);}
+        .badge-sector{background:var(--navy); color:#fff; font-size:.7rem; font-weight:700; padding:.3rem .6rem; border-radius:8px;}
+
+        footer.site-footer{background:var(--navy-deep); color:rgba(255,255,255,.7); padding:56px 0 28px; font-size:.88rem;}
+        footer.site-footer h6{color:#fff; font-weight:800; margin-bottom:14px;}
+        footer.site-footer a{color:rgba(255,255,255,.7); text-decoration:none;}
+        footer.site-footer a:hover{color:#fff;}
+        .footer-src-list{font-size:.78rem; color:rgba(255,255,255,.5); line-height:1.9;}
+
+        @media (max-width:991px){ .section{padding:56px 0;} .hero{padding:64px 0 48px;} }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-uretek shadow-sm mb-4">
-        <div class="container d-flex justify-content-between align-items-center py-2">
-            <span class="navbar-brand mb-0 h1 text-white font-weight-bold">URETEK GEOPLUS® DX</span>
-            <span class="badge bg-warning text-dark font-weight-bold">B2B 제안서 엔진 v1.0</span>
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-uretek py-2">
+        <div class="container">
+            <a class="brand-mark" href="#home"><span class="dot"></span>URETEK GEOPLUS<sup style="font-size:.6rem;">®</sup></a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <i class="bi bi-list text-white fs-3"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav mx-auto my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link nav-link-u" href="#why">왜 우레텍인가</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-u" href="#how">공법 원리</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-u" href="#proof">검증 데이터</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-u" href="#cases">시공 실적</a></li>
+                </ul>
+                <a href="#diagnosis" class="btn btn-cta">무료 현장 진단 시작</a>
+            </div>
         </div>
     </nav>
 
-    <div class="container px-3">
-        <div class="row g-4">
-            <!-- 1. 입력 폼 영역 (좌측/모바일 상단) -->
-            <div class="col-lg-5">
-                <div class="card card-custom p-4">
-                    <h4 class="mb-3 font-weight-bold text-dark" style="border-bottom: 2px solid #0b3c5d; padding-bottom: 10px;">현장 조건 입력</h4>
-                    <form id="proposalForm">
-                        <div class="mb-3">
-                            <label class="form-label font-weight-bold">1. 현장 분류 (시공 세터)</label>
-                            <select class="form-select" name="sector" id="sector" required>
-                                <option value="FACTORY">공장 및 물류창고 바닥 (고하중/단차)</option>
-                                <option value="BUILDING">건물 기초 보강 및 증축 (언더피닝)</option>
-                                <option value="HIGHWAY">고속도로, 국도 및 교량 접속부</option>
-                                <option value="AIRPORT">공항 계류장 및 활주로 슬래브</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label font-weight-bold">2. 대상 지반 (토질 유형)</label>
-                            <select class="form-select" name="soil_type" id="soil_type" required>
-                                <option value="granular">사질토 / 자갈층 (간극 결합체 형성)</option>
-                                <option value="cohesive">점성토 / 실트층 (뿌리 구조 압축 보강)</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label font-weight-bold">3. 현재 지하수위 여부</label>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" name="groundwater" id="groundwater">
-                                <label class="form-check-label" for="groundwater">지하수위 하부 시공 환경 (열확산 분기 적용)</label>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="eyebrow mb-3">무굴착 지반 침하 복원 · 심층주입공법</div>
+                    <h1 class="mb-3">지반 침하, <span style="color:var(--orange);">굴착 없이</span><br>하루 만에 되돌립니다</h1>
+                    <p class="lead">URETEK GEOPLUS<sup>®</sup>는 이탈리아 파도바 대학교(University of Padua)와 네덜란드 델프트 공과대학교(TU Delft)가 실증한 팽창성 폴리머 심층주입공법입니다. 건물 사용을 중단하지 않고, 최대 팽창력 10,000&nbsp;kPa의 힘으로 침하된 기초를 정밀하게 원상복원합니다.</p>
+                    <div class="hero-chip-row">
+                        <span class="hero-chip"><i class="bi bi-lightning-charge-fill"></i>당일 시공 · 즉시 하중지지</span>
+                        <span class="hero-chip"><i class="bi bi-volume-mute-fill"></i>무진동 · 무소음 · 직경 20mm 미세천공</span>
+                        <span class="hero-chip"><i class="bi bi-graph-up"></i>50년 크리프 변형률 1% 미만</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#diagnosis" class="btn btn-cta btn-lg">3분 만에 현장 진단 받기 <i class="bi bi-arrow-right ms-1"></i></a>
+                        <a href="#how" class="btn btn-ghost-light btn-lg">공법 원리 보기</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="stat-big">10,000<small>&nbsp;kPa</small></div>
+                                <div class="text-white-50 mt-1" style="font-size:.85rem;">최대 팽창 압력 (edometric condition)<br>= 약 1,000 ton/㎡</div>
                             </div>
+                            <i class="bi bi-arrow-up-circle-fill" style="color:var(--orange); font-size:2rem;"></i>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label font-weight-bold">4. 목표 복원/리프팅 높이 (mm)</label>
-                            <input type="number" class="form-select text-start" name="settlement" id="settlement" value="20" min="1" max="100" required>
+                        <div class="stat-grid">
+                            <div class="stat-mini"><div class="num">150~300<span style="font-size:.7rem;">kg/㎥</span></div><div class="lbl">경화 후 비중 (물보다 3~6배 가벼움)</div></div>
+                            <div class="stat-mini"><div class="num">30~120<span style="font-size:.7rem;">초</span></div><div class="lbl">주입 후 완전 경화 시간</div></div>
+                            <div class="stat-mini"><div class="num">10⁻⁸<span style="font-size:.7rem;">m/s</span></div><div class="lbl">투수계수 (점토 수준 차수 성능)</div></div>
+                            <div class="stat-mini"><div class="num">1975<span style="font-size:.7rem;">년~</span></div><div class="lbl">최초 시공 이후 50년간 성능 추적</div></div>
                         </div>
-                        <button type="button" class="btn btn-uretek w-100 py-2 mt-2 shadow-sm" onclick="runDiagnostic()">AI 정밀 기술 제안서 생성</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- 2. AI 진단 및 매칭 실적 출력 영역 (우측/모바일 하단) -->
-            <div class="col-lg-7">
-                <div class="card card-custom p-4 h-100" id="resultContainer" style="display: none;">
-                    <h4 class="mb-3 font-weight-bold text-dark" style="border-bottom: 2px solid #ef5b25; padding-bottom: 10px;">AI 지반 진단 및 매칭 실적 리포트</h4>
-                    
-                    <div class="mb-4">
-                        <h5 class="text-primary font-weight-bold">① Geoplus® 역학 구조 진단</h5>
-                        <div class="result-box mt-2">
-                            <p class="mb-2"><strong>최대 팽창력(지내력 보강 압력):</strong> <span id="max_press" class="text-danger font-weight-bold"></span></p>
-                            <p class="mb-2"><strong>수지 밀도별 계산 압축강도 (파도바大 공식):</strong> <span id="comp_res"></span></p>
-                            <p class="mb-2"><strong>투수계수 및 차수 효과:</strong> <span id="perm_coeff"></span></p>
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <h5 class="text-primary font-weight-bold">② 토질 역학적 거동 분석 (델프트工大 기준)</h5>
-                        <div class="bg-light p-3 border rounded" id="mechanism_notes" style="font-size: 0.9rem; line-height: 1.6;">
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <h5 class="text-primary font-weight-bold">③ 입증된 국내 유사 시공 실적 매칭</h5>
-                        <div class="list-group mt-2" id="cases_list">
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- 대기 화면 안내 플래시 -->
-                <div class="card card-custom p-5 text-center h-100 d-flex justify-content-center align-items-center" id="emptyNotice">
-                    <div class="py-5">
-                        <h4 class="text-muted font-weight-bold">현장 조건을 입력하신 후</h4>
-                        <p class="text-muted">위 [AI 정밀 기술 제안서 생성] 버튼을 누르시면 실적 매칭 리포트가 출력됩니다.</p>
+                        <div class="source-tag"><i class="bi bi-patch-check-fill"></i>출처: Uretek Geoplus 기술문서(Padua Univ.), TU Delft van Reenen(2006) 실증연구</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
+    <!-- WHY -->
+    <section class="section" id="why">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow mb-2">WHY URETEK</div>
+                <h2>기존 보강공법이 해결하지 못한 3가지 문제</h2>
+                <p class="muted mt-2">파일 언더피닝, 그라우팅, 잭업(Jack-up) 공법은 확실하지만 느리고, 소란스럽고, 비쌉니다. 우레텍은 같은 목표를 더 짧은 시간, 더 적은 리스크로 달성합니다.</p>
+            </div>
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>비교 항목</th>
+                            <th>파일 언더피닝 / 마이크로파일</th>
+                            <th>시멘트 그라우팅</th>
+                            <th class="col-u">URETEK 심층주입</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>착공 준비</td>
+                            <td>대형 굴착 및 가시설 필요</td>
+                            <td>천공 및 배합 플랜트 필요</td>
+                            <td class="win">직경 12~20mm 미세천공, 1m 간격</td>
+                        </tr>
+                        <tr>
+                            <td>시공 중 진동·소음</td>
+                            <td>항타/천공 장비로 진동 큼</td>
+                            <td>중간</td>
+                            <td class="win">무진동 · 무소음</td>
+                        </tr>
+                        <tr>
+                            <td>시설 사용 중단</td>
+                            <td>장기간 (수주~수개월)</td>
+                            <td>양생 대기 필요</td>
+                            <td class="win">최소화 · 시공 중 정상 가동 가능</td>
+                        </tr>
+                        <tr>
+                            <td>하중지지 개시 시점</td>
+                            <td>구조체 완성 후</td>
+                            <td>수일~수주 양생 후</td>
+                            <td class="win">주입 30~120초 후 즉시</td>
+                        </tr>
+                        <tr>
+                            <td>변위 제어</td>
+                            <td>사후 확인</td>
+                            <td>예측 어려움</td>
+                            <td class="win">레이저 센서 실시간 0.1mm 단위 모니터링</td>
+                        </tr>
+                        <tr>
+                            <td>1일 시공 능력(팀당)</td>
+                            <td>수 미터 수준</td>
+                            <td>현장 조건에 따라 상이</td>
+                            <td class="win">기초 하부 3m 깊이 기준 약 10m/일</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-end mt-2"><span class="text-muted" style="font-size:.76rem;">출처: Uretek Geoplus 기술문서 Part 1-a·c, TU Delft van Reenen(2006) 3.1장</span></div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" style="background:#fff;" id="how">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow mb-2">HOW IT WORKS</div>
+                <h2>3단계로 끝나는 심층주입 공법</h2>
+                <p class="muted mt-2">천공 → 주입 → 리프팅. 한 개 시공팀이 하루 안에 기초 하부 3m 깊이까지 처리할 수 있습니다.</p>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <div class="step-icon"><i class="bi bi-tools"></i></div>
+                        <h5>정밀 천공</h5>
+                        <p class="muted mb-0" style="font-size:.9rem;">기초 구조물에 직경 12~20mm의 미세 홀을 1m 간격으로 천공하고 주입관을 삽입합니다. 구조체 손상을 최소화하는 크기입니다.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <div class="step-icon"><i class="bi bi-droplet-half"></i></div>
+                        <h5>팽창성 수지 주입</h5>
+                        <p class="muted mb-0" style="font-size:.9rem;">2액형 폴리머가 배합 5~10초 후 발열 반응을 시작, 30~120초 내 액체에서 고체로 상태 변화하며 원 부피의 3~6배(무구속 조건 최대 30배)까지 팽창합니다.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <div class="step-icon"><i class="bi bi-rulers"></i></div>
+                        <h5>실시간 리프팅 제어</h5>
+                        <p class="muted mb-0" style="font-size:.9rem;">구조물에 고정된 레이저 센서로 상승 변위를 실시간 측정하며, 목표 높이에 도달할 때까지 주입량을 정밀 제어합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="diagram-wrap h-100">
+                        <svg viewBox="0 0 560 320" width="100%" role="img" aria-label="수지 확산 및 리프팅 단면 모식도">
+                            <rect x="0" y="0" width="560" height="320" fill="#f8f9fc" rx="14"/>
+                            <rect x="60" y="40" width="200" height="26" fill="#9aa5b8" rx="3"/>
+                            <text x="160" y="34" font-size="12" text-anchor="middle" fill="#5b6b7c" font-weight="700">기초 (Foundation)</text>
+                            <rect x="0" y="66" width="560" height="254" fill="#eef1f6"/>
+                            <rect x="0" y="150" width="560" height="60" fill="#e3e8f0"/>
+                            <text x="290" y="180" font-size="11" fill="#8a95a6">실트질 연약층 (loam / silty-sand)</text>
+                            <line x1="120" y1="66" x2="120" y2="230" stroke="#c7cedb" stroke-width="2" stroke-dasharray="3 3"/>
+                            <line x1="200" y1="66" x2="200" y2="230" stroke="#c7cedb" stroke-width="2" stroke-dasharray="3 3"/>
+                            <ellipse cx="120" cy="110" rx="46" ry="7" fill="var(--orange)"/>
+                            <ellipse cx="200" cy="150" rx="52" ry="7" fill="var(--orange)"/>
+                            <ellipse cx="120" cy="195" rx="40" ry="7" fill="var(--orange)"/>
+                            <path d="M120 66 v150" stroke="var(--navy)" stroke-width="3"/>
+                            <path d="M200 66 v130" stroke="var(--navy)" stroke-width="3"/>
+                            <circle cx="120" cy="66" r="4" fill="var(--navy)"/>
+                            <circle cx="200" cy="66" r="4" fill="var(--navy)"/>
+                            <path d="M160 44 l0 -18 m-6 6 l6 -6 l6 6" stroke="var(--orange)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="300" y="105" font-size="11" fill="#5b6b7c">① 수평 팽창</text>
+                            <text x="300" y="120" font-size="11" fill="#5b6b7c">→ 수직 균열 생성</text>
+                            <text x="300" y="145" font-size="11" fill="#5b6b7c">② 최소저항경로</text>
+                            <text x="300" y="160" font-size="11" fill="#5b6b7c">토층 경계면 확산</text>
+                            <text x="300" y="200" font-size="11" fill="#5b6b7c">③ 수평응력≥수직응력</text>
+                            <text x="300" y="215" font-size="11" fill="#5b6b7c">→ 수평 균열 → 리프팅</text>
+                        </svg>
+                        <div class="text-muted mt-2" style="font-size:.76rem;">수지는 최소 저항 경로를 따라 서로 다른 토층의 경계면으로 확산되며, 지름 약 1cm의 원반형(disc) 균열을 형성합니다. 수평응력이 수직응력과 같아지는 시점에 수평 균열이 생성되며 이 힘이 구조물을 밀어 올립니다. <span class="fw-semibold">출처: TU Delft, van Reenen(2006) 7장</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3 h-100">
+                        <div class="col-12">
+                            <div class="mech-card">
+                                <span class="tag tag-granular">사질토 · 자갈층</span>
+                                <h6 class="fw-bold">간극 결합형 고형체 (Monolithic Conglomerate)</h6>
+                                <p class="muted mb-0" style="font-size:.87rem;">수지가 입자 사이 간극에 침투해 수리학적 결합재로 작용, 즉시 높은 강도의 단일 고형체를 형성합니다.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mech-card">
+                                <span class="tag tag-cohesive">점성토 · 실트층</span>
+                                <h6 class="fw-bold">뿌리형 격자 구조 (Lattice Strands)</h6>
+                                <p class="muted mb-0" style="font-size:.87rem;">간극을 침투하는 대신 식물 뿌리와 유사한 조밀한 격자 구조를 형성해 주변 지반을 압축·보강합니다.</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mech-card" style="background:var(--navy); color:#fff; border:none;">
+                                <h6 class="fw-bold mb-2"><i class="bi bi-droplet-fill" style="color:var(--orange);"></i>&nbsp; 지하수위 하부 시공 시</h6>
+                                <p class="mb-0" style="font-size:.87rem; color:rgba(255,255,255,.82);">수지 반응열이 지하수로 빠르게 분산되어 팽창력이 다소 감소합니다. 델프트 공과대학교 실증실험에서는 이 경우에도 리프팅 자체는 안정적으로 이뤄지되, 확산면(disc) 두께가 얇아지는 경향을 확인했습니다 — 실시간 변위 모니터링으로 정밀 보정합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROOF -->
+    <section class="section" id="proof">
+        <div class="container">
+            <div class="section-head center mx-auto">
+                <div class="eyebrow mb-2">검증된 기술력</div>
+                <h2>주장이 아니라, 대학 연구기관의 데이터입니다</h2>
+                <p class="muted mt-2">URETEK GEOPLUS<sup>®</sup>는 이탈리아 파도바 대학교의 실내 재료시험과 네덜란드 델프트 공과대학교의 실물 규모(Full-scale) 현장 실증 실험을 통해 성능이 공개적으로 검증되었습니다.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="proof-card">
+                        <div class="inst">
+                            <div class="inst-badge">UP</div>
+                            <div>
+                                <div class="inst-name">University of Padua · IMAGE Dept.</div>
+                                <div class="inst-loc">이탈리아 · 실내 재료 시험 (Prof. G. Ricceri, Prof. M. Favaretti)</div>
+                            </div>
+                        </div>
+                        <div class="proof-stat"><span>최대 팽창력 (edometric)</span><span class="v">10,000 kPa</span></div>
+                        <div class="proof-stat"><span>압축강도 (비중 2.0 kN/㎥ 기준)</span><span class="v">σ = 0.53γ²+0.05γ+0.10 (MPa)</span></div>
+                        <div class="proof-stat"><span>탄성계수 E₁% (느슨한 모래와 유사)</span><span class="v">10 ~ 85 MPa</span></div>
+                        <div class="proof-stat"><span>투수계수</span><span class="v">10⁻⁸ m/s</span></div>
+                        <div class="proof-stat"><span>인장강도 (비중 5.0 kN/㎥ 기준)</span><span class="v">최대 8 MPa</span></div>
+                        <div class="cite">UNI 6350-68(압축), UNI 8071(인장), UNI 7031-72(휨) 표준시험 기반, 55개 이상 샘플 검증. <br>출처: Uretek Geoplus Technical Notes, Padua University IMAGE Dept.</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="proof-card">
+                        <div class="inst">
+                            <div class="inst-badge">TU</div>
+                            <div>
+                                <div class="inst-name">TU Delft · Faculty of Civil Engineering</div>
+                                <div class="inst-loc">네덜란드 · 실물 규모(Full-scale) 현장 실증 (R. van Reenen, M.Sc. Thesis, 2006)</div>
+                            </div>
+                        </div>
+                        <div class="proof-stat"><span>기초 리프팅 효율 (주입 부피 대비)</span><span class="v">27%</span></div>
+                        <div class="proof-stat"><span>전체 융기 효율 (주변 지반 포함)</span><span class="v">최대 100%</span></div>
+                        <div class="proof-stat"><span>50년 후 예상 크리프 (100 kPa 하중)</span><span class="v">1% 미만</span></div>
+                        <div class="proof-stat"><span>50년 후 예상 크리프 (500 kPa 하중)</span><span class="v">4% 미만</span></div>
+                        <div class="proof-stat"><span>지반 강성 변화</span><span class="v">유의미한 변화 없음(안정)</span></div>
+                        <div class="cite">3개 실물 테스트베드(장기/단기/기준) 구축, 동적관입시험·CPT·굴착단면분석·크리프시험으로 교차검증. <br>출처: "Uretek Deep Injection Method" M.Sc. Thesis, TU Delft, 2006.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES teaser handled inside diagnosis results, but add quick static count strip -->
+    <section class="section" style="background:#fff; padding-top:0;" id="cases">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">4대</div><div class="lbl">시공 분야 (공장·건물·도로·공항)</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">1975~</div><div class="lbl">공법 개발 및 50년 실적 축적</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">1일</div><div class="lbl">일반 현장 평균 시공 소요기간</div></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">10년+</div><div class="lbl">시공 결과 안정성 보증</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAGNOSIS TOOL -->
+    <section class="section" id="diagnosis">
+        <div class="container">
+            <div class="section-head center mx-auto">
+                <div class="eyebrow mb-2">AI 현장 진단</div>
+                <h2>4가지만 입력하면, 공법 적용 가능성을 바로 확인합니다</h2>
+                <p class="muted mt-2">현장 조건을 입력하면 파도바 대학교·델프트 공과대학교 데이터를 기반으로 예상 역학 성능과 국내 유사 시공 실적을 즉시 매칭해 드립니다.</p>
+            </div>
+
+            <div class="diag-wrap">
+                <div class="row g-0">
+                    <div class="col-lg-5">
+                        <div class="diag-side h-100">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-clipboard2-data-fill" style="color:var(--orange);"></i>&nbsp; 현장 조건 입력</h5>
+                            <p style="color:rgba(255,255,255,.75); font-size:.9rem;">아래 단계를 따라 입력하면 우측(모바일에서는 하단)에 기술 진단 리포트가 자동으로 생성됩니다.</p>
+                            <hr style="border-color:rgba(255,255,255,.15);">
+                            <div class="d-flex align-items-start gap-2 mb-3">
+                                <i class="bi bi-1-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">현장 분류</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">시설 유형에 따라 하중 조건이 달라집니다</div></div>
+                            </div>
+                            <div class="d-flex align-items-start gap-2 mb-3">
+                                <i class="bi bi-2-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">지반 유형</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">수지의 확산 방식(간극형/뿌리형)이 결정됩니다</div></div>
+                            </div>
+                            <div class="d-flex align-items-start gap-2 mb-3">
+                                <i class="bi bi-3-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">지하수위 조건</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">반응열 분산에 따른 팽창 효율에 영향을 줍니다</div></div>
+                            </div>
+                            <div class="d-flex align-items-start gap-2 mb-4">
+                                <i class="bi bi-4-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">목표 리프팅 높이</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">주입 물량 및 시공 기간 산정 기준</div></div>
+                            </div>
+                            <div class="mt-auto pt-3" style="border-top:1px solid rgba(255,255,255,.15);">
+                                <div style="font-size:.78rem; color:rgba(255,255,255,.55);">본 진단은 공개된 실내·실증 연구 데이터를 기반으로 한 개략 검토이며, 실제 시공 전 정밀 지반조사가 병행됩니다.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="diag-form">
+                            <form id="proposalForm">
+                                <div class="step-label">STEP 1 — 현장 분류</div>
+                                <div class="row g-2 mb-4" id="sectorGroup">
+                                    <div class="col-6 col-md-3">
+                                        <div class="choice-card active" data-group="sector" data-value="FACTORY">
+                                            <i class="bi bi-building-gear"></i>
+                                            <div class="ct">공장·물류창고</div>
+                                            <div class="cd">고하중 / 단차</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="choice-card" data-group="sector" data-value="BUILDING">
+                                            <i class="bi bi-building"></i>
+                                            <div class="ct">건물 기초</div>
+                                            <div class="cd">증축 · 언더피닝</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="choice-card" data-group="sector" data-value="HIGHWAY">
+                                            <i class="bi bi-signpost-split"></i>
+                                            <div class="ct">도로·교량</div>
+                                            <div class="cd">접속부 침하</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="choice-card" data-group="sector" data-value="AIRPORT">
+                                            <i class="bi bi-airplane"></i>
+                                            <div class="ct">공항 활주로</div>
+                                            <div class="cd">계류장 슬래브</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="step-label">STEP 2 — 대상 지반 (토질 유형)</div>
+                                <div class="row g-2 mb-4" id="soilGroup">
+                                    <div class="col-6">
+                                        <div class="choice-card active" data-group="soil_type" data-value="granular">
+                                            <i class="bi bi-bricks"></i>
+                                            <div class="ct">사질토 / 자갈층</div>
+                                            <div class="cd">간극 결합체 형성</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="choice-card" data-group="soil_type" data-value="cohesive">
+                                            <i class="bi bi-water"></i>
+                                            <div class="ct">점성토 / 실트층</div>
+                                            <div class="cd">뿌리형 격자 보강</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="step-label">STEP 3 — 지하수위 조건</div>
+                                <div class="toggle-row mb-4">
+                                    <div>
+                                        <div class="fw-semibold" style="font-size:.9rem;">지하수위 하부 시공 환경</div>
+                                        <div class="text-muted" style="font-size:.78rem;">해당 시 열확산 보정 로직이 적용됩니다</div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="groundwater" style="width:3em; height:1.6em;">
+                                    </div>
+                                </div>
+
+                                <div class="step-label">STEP 4 — 목표 복원·리프팅 높이</div>
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-muted" style="font-size:.85rem;">1mm</span>
+                                        <span class="fw-bold" style="color:var(--orange); font-size:1.1rem;" id="settlementVal">20mm</span>
+                                        <span class="text-muted" style="font-size:.85rem;">100mm</span>
+                                    </div>
+                                    <input type="range" class="form-range" id="settlement" min="1" max="100" value="20">
+                                </div>
+
+                                <button type="button" class="btn btn-cta w-100 py-3" onclick="runDiagnostic()">
+                                    <i class="bi bi-stars"></i>&nbsp; 기술 진단 리포트 생성
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div id="resultContainer" class="mt-4" style="display:none;">
+                <div class="diag-wrap p-4 p-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <i class="bi bi-clipboard2-check-fill" style="color:var(--orange); font-size:1.4rem;"></i>
+                        <h4 class="fw-bold mb-0">기술 진단 리포트</h4>
+                        <span class="badge-sector ms-auto" id="echoSector"></span>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">① 역학 성능 진단 <span class="text-muted fw-normal" style="font-size:.75rem;">(Padua University 실내시험 기반)</span></h6>
+                    <div class="row g-3 mb-4" id="engGrid"></div>
+
+                    <h6 class="fw-bold mb-3">② 지반 거동 및 시공 메커니즘</h6>
+                    <div id="mechanism_notes" class="mb-4"></div>
+
+                    <h6 class="fw-bold mb-3">③ 실증 데이터 기반 장기 안정성 <span class="text-muted fw-normal" style="font-size:.75rem;">(TU Delft, 2006)</span></h6>
+                    <div class="row g-3 mb-4" id="fieldGrid"></div>
+
+                    <h6 class="fw-bold mb-3">④ 예상 시공 정보</h6>
+                    <div class="row g-3 mb-4" id="constructionGrid"></div>
+
+                    <h6 class="fw-bold mb-3">⑤ 입증된 국내 유사 시공 실적</h6>
+                    <div id="cases_list"></div>
+                </div>
+            </div>
+
+            <div class="diag-wrap p-5 text-center mt-4" id="emptyNotice">
+                <i class="bi bi-arrow-up-circle" style="font-size:2rem; color:var(--muted);"></i>
+                <h5 class="text-muted fw-bold mt-2">현장 조건을 선택한 후</h5>
+                <p class="text-muted mb-0">[기술 진단 리포트 생성] 버튼을 누르시면 성능 예측 및 실적 매칭 리포트가 출력됩니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="brand-mark mb-2">URETEK GEOPLUS<sup style="font-size:.6rem;">®</sup></div>
+                    <p style="font-size:.85rem;">굴착 없이 하루 만에 침하된 지반과 기초를 복원하는 팽창성 폴리머 심층주입공법입니다.</p>
+                </div>
+                <div class="col-lg-4">
+                    <h6>참고 문헌</h6>
+                    <div class="footer-src-list">
+                        · "Uretek Geoplus – Technical notes and laboratory test results", Uretek Technical Staff & University of Padua IMAGE Dept.<br>
+                        · R. van Reenen, "Uretek Deep Injection Method – Lifting of settled foundations: Analysis of full scale test results", M.Sc. Thesis, TU Delft, 2006.
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h6>바로가기</h6>
+                    <div class="d-flex flex-column gap-1" style="font-size:.85rem;">
+                        <a href="#why">왜 우레텍인가</a>
+                        <a href="#how">공법 원리</a>
+                        <a href="#proof">검증 데이터</a>
+                        <a href="#diagnosis">현장 진단</a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,.1); margin:32px 0 20px;">
+            <div style="font-size:.78rem; color:rgba(255,255,255,.45);">본 페이지의 수치는 공개된 실내·실증 연구 자료를 근거로 한 참고용 데이터이며, 실제 시공 성능은 현장 정밀조사 결과에 따라 달라질 수 있습니다.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        let selectedSector = 'FACTORY';
+        let selectedSoil = 'granular';
+
+        document.querySelectorAll('.choice-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const group = card.dataset.group;
+                document.querySelectorAll('.choice-card[data-group="' + group + '"]').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                if (group === 'sector') selectedSector = card.dataset.value;
+                if (group === 'soil_type') selectedSoil = card.dataset.value;
+            });
+        });
+
+        const settlementInput = document.getElementById('settlement');
+        settlementInput.addEventListener('input', () => {
+            document.getElementById('settlementVal').innerText = settlementInput.value + 'mm';
+        });
+
+        const sectorLabels = {FACTORY: '공장·물류창고', BUILDING: '건물 기초', HIGHWAY: '도로·교량', AIRPORT: '공항 활주로'};
+
         function runDiagnostic() {
-            const sector = document.getElementById('sector').value;
-            const soil_type = document.getElementById('soil_type').value;
             const groundwater = document.getElementById('groundwater').checked;
-            const settlement = document.getElementById('settlement').value;
+            const settlement = settlementInput.value;
 
             fetch('/api/diagnostic', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sector, soil_type, groundwater, settlement })
+                body: JSON.stringify({ sector: selectedSector, soil_type: selectedSoil, groundwater, settlement })
             })
             .then(res => res.json())
             .then(data => {
                 document.getElementById('emptyNotice').style.display = 'none';
                 document.getElementById('resultContainer').style.display = 'block';
+                document.getElementById('echoSector').innerText = sectorLabels[selectedSector];
 
-                document.getElementById('max_press').innerText = data.engineering_data.max_expansion_pressure;
-                document.getElementById('comp_res').innerText = data.engineering_data.calculated_compression_resistance;
-                document.getElementById('perm_coeff').innerText = data.engineering_data.permeability_coefficient;
-
-                // 역학 노트 빌드
-                let mechHtml = '<ul>';
-                data.mechanism_report.forEach(note => {
-                    mechHtml += `<li>${note}</li>`;
+                // Engineering data grid
+                let engHtml = '';
+                data.engineering_data.forEach(m => {
+                    engHtml += `
+                        <div class="col-md-4 col-6">
+                            <div class="result-metric">
+                                <div class="lbl">${m.label}</div>
+                                <div class="val">${m.value}</div>
+                                <div class="bar-track"><div class="bar-fill" style="width:${m.bar}%;"></div></div>
+                            </div>
+                        </div>`;
                 });
-                mechHtml += '</ul>';
+                document.getElementById('engGrid').innerHTML = engHtml;
+
+                // Mechanism notes
+                let mechHtml = '';
+                data.mechanism_report.forEach(note => {
+                    mechHtml += `<div class="note-card">${note.text}<span class="src">${note.src}</span></div>`;
+                });
                 document.getElementById('mechanism_notes').innerHTML = mechHtml;
 
-                // 실적 리스트 빌드
+                // Field validation grid
+                let fieldHtml = '';
+                data.field_validation.forEach(f => {
+                    fieldHtml += `
+                        <div class="col-md-4 col-6">
+                            <div class="result-metric">
+                                <div class="lbl">${f.label}</div>
+                                <div class="val">${f.value}</div>
+                            </div>
+                        </div>`;
+                });
+                document.getElementById('fieldGrid').innerHTML = fieldHtml;
+
+                // Construction info
+                let ciHtml = '';
+                data.construction_info.forEach(c => {
+                    ciHtml += `
+                        <div class="col-md-3 col-6">
+                            <div class="result-metric text-center">
+                                <div class="val" style="font-size:1rem;">${c.value}</div>
+                                <div class="lbl mt-1">${c.label}</div>
+                            </div>
+                        </div>`;
+                });
+                document.getElementById('constructionGrid').innerHTML = ciHtml;
+
+                // Case list
                 let caseHtml = '';
+                if (data.proven_track_records.length === 0) {
+                    caseHtml = '<div class="text-muted" style="font-size:.9rem;">해당 분류의 세부 실적 데이터가 준비 중입니다. 담당 엔지니어에게 문의해 주세요.</div>';
+                }
                 data.proven_track_records.forEach(c => {
                     caseHtml += `
-                        <div class="list-group-item list-group-item-action flex-column align-items-start border-custom mb-2 rounded shadow-sm">
-                            <div class="d-flex w-100 justify-content-between">
-                                <h6 class="mb-1 text-dark font-weight-bold">${c.name}</h6>
-                                <span class="badge-custom">${c.client}</span>
+                        <div class="case-item">
+                            <div class="d-flex w-100 justify-content-between align-items-start">
+                                <h6 class="mb-1 fw-bold">${c.name}</h6>
+                                <span class="badge-sector">${c.client}</span>
                             </div>
                             <small class="text-muted d-block mt-1">※ 공사 내용: ${c.desc}</small>
                         </div>
                     `;
                 });
                 document.getElementById('cases_list').innerHTML = caseHtml;
+
+                document.getElementById('resultContainer').scrollIntoView({behavior:'smooth', block:'start'});
             });
         }
     </script>
@@ -186,37 +733,94 @@ def diagnostic():
     groundwater = data.get('groundwater', False)
     settlement = float(data.get('settlement', 20))
 
-    # 1. 파도바 대학교 실험식 기반 물리계수 계산 수식 구현
-    gamma = 2.0  # 평균 시공 밀도 기준화
-    sigma_compress = 0.53 * (gamma**2) + 0.05 * gamma + 0.10  # 2.22 MPa 도출
-    
-    engineering_data = {
-        "max_expansion_pressure": "10,000 kPa (1,000 ton/㎡)",
-        "calculated_compression_resistance": f"{sigma_compress:.2f} MPa (유효 영구 지지 강도 보장)",
-        "permeability_coefficient": "10^-8 m/s (점토층 수준 차수 및 토사 유실 방지 능력)"
-    }
+    # 1. 파도바 대학교(University of Padua, IMAGE Dept.) 실험식 기반 물리계수 계산
+    #    출처: Uretek Geoplus Technical Notes, Part 2 (55개 샘플 압축시험, 14개 샘플 인장시험 회귀식)
+    gamma = 2.0  # 표준 적용 밀도(현장 평균값), 유효범위 0.5~3.3 kN/m3
+    sigma_compress = 0.53 * (gamma ** 2) + 0.05 * gamma + 0.10       # 압축강도 회귀식
+    elastic_modulus = 25.90 * gamma + 1.97                            # 탄성계수 E(1%) 회귀식
+    tensile_strength = 0.21 * (gamma ** 2) + 0.55 * gamma - 0.01       # 인장강도 회귀식
 
-    # 2. 델프트 공대 실증 데이터 매커니즘 분기
+    engineering_data = [
+        {"label": "최대 팽창 압력", "value": "10,000 kPa (≈1,000 ton/㎡)", "bar": 100},
+        {"label": "압축강도 (σ, 밀도 2.0 기준)", "value": f"{sigma_compress:.2f} MPa", "bar": min(100, sigma_compress / 6 * 100)},
+        {"label": "탄성계수 E(1%)", "value": f"{elastic_modulus:.1f} MPa (느슨한 모래 수준)", "bar": min(100, elastic_modulus / 85 * 100)},
+        {"label": "인장강도", "value": f"{tensile_strength:.2f} MPa", "bar": min(100, tensile_strength / 8 * 100)},
+        {"label": "투수계수", "value": "10⁻⁸ m/s (점토 수준 차수)", "bar": 92},
+        {"label": "경화 후 비중", "value": "150~300 kg/㎥ (평균 200 kg/㎥)", "bar": 35},
+    ]
+
+    # 2. 델프트 공과대학교(TU Delft) 실증실험 기반 지반 거동 메커니즘 분기
+    #    출처: van Reenen, "Uretek Deep Injection Method", M.Sc. Thesis, TU Delft, 2006
     mechanism_report = []
     if soil_type == "granular":
-        mechanism_report.append("수지가 모래 및 자갈 간극에 완벽 침투하여 고강도 고형물(Monolithic Conglomerate)을 즉시 형성합니다.")
+        mechanism_report.append({
+            "text": "사질토·자갈층: 수지가 입자 간극을 완전히 침투해 수리학적 결합재로 작용하며, 즉시 고강도의 단일 고형체(Monolithic Conglomerate)를 형성합니다.",
+            "src": "출처: Uretek Geoplus 기술문서 Part 1-a"
+        })
     else:
-        mechanism_report.append("점성토 및 실트 지반의 특성에 맞춰 간극 침투 대신 뿌리 형태의 격자 구조(Lattice Strands)를 조밀하게 형성하여 주변 지반 유효응력을 증가시킵니다.")
+        mechanism_report.append({
+            "text": "점성토·실트층: 간극 침투 대신 식물 뿌리와 유사한 조밀한 격자 구조(Lattice Strands)를 형성하여 주변 지반을 압축·보강하고 유효응력을 증가시킵니다.",
+            "src": "출처: Uretek Geoplus 기술문서 Part 1-a"
+        })
+
+    mechanism_report.append({
+        "text": "수지는 항상 최소 저항 경로를 따라 확산되며, 서로 다른 토층의 경계면을 우선적으로 파고들어 두께 약 1cm의 원반형(disc) 균열을 형성합니다. 수평응력이 커지다 수직응력과 같아지는 순간 수평 균열이 발생하며, 이 힘이 곧 리프팅력으로 전환됩니다.",
+        "src": "출처: TU Delft, van Reenen(2006) 7.1~7.2장 (굴착 단면 실측 검증)"
+    })
 
     if groundwater:
-        mechanism_report.append("지하수위 하부 시공 분석: 수지 주입 시 순간적인 열 확산과 과잉간극수압이 제어됩니다. 델프트 공대 실증 시험과 일치하는 거동 성향을 보이며, Leica Rugby100 기반 수신기 및 센서와 실시간 모니터링 연동을 권장합니다.")
+        mechanism_report.append({
+            "text": "지하수위 하부 시공: 반응열이 지하수로 빠르게 분산되어 팽창력이 다소 감소하고 균열면이 얇아지는 경향이 있습니다. 다만 실증실험에서 리프팅 자체의 안정성은 유지되었으며, 과잉간극수압 발생 여부를 레이저 변위계로 실시간 모니터링해 정밀 보정합니다.",
+            "src": "출처: TU Delft, van Reenen(2006) 5.2장, 7.1.4절"
+        })
     else:
-        mechanism_report.append("지하수위 상부 건조 지반 분석: 주입 수지의 화학반응 속도가 보존되어 체적 복원 및 지반 압밀 효율이 최상의 수치에 도달합니다.")
+        mechanism_report.append({
+            "text": "지하수위 상부 건조 지반: 반응열 손실이 없어 팽창 효율이 최대화되며, 목표 리프트 달성에 필요한 주입량이 상대적으로 감소합니다.",
+            "src": "출처: TU Delft, van Reenen(2006) 7.1.4절"
+        })
 
-    # 크리프 변형 안전성 데이터 추가
-    mechanism_report.append(f"델프트 공대 크리프(Creep) 거동 평가: 하중 누적 50년 장기 검통 결과 예상 크리프 변형률은 {settlement*0.1:.1f}mm 미만으로 완벽한 영구 보강이 성립됩니다.")
+    mechanism_report.append({
+        "text": "실물 규모 실증실험 결과, 주입된 수지 부피 대비 기초 자체 리프팅 효율은 27%이며, 기초 주변 지반의 융기까지 포함하면 실질적으로 주입 부피 대부분(최대 100%)이 유효하게 리프팅에 사용됨을 확인했습니다. 즉, 수지 손실이 사실상 발생하지 않습니다.",
+        "src": "출처: TU Delft, van Reenen(2006) 9장, 표 9.1"
+    })
 
-    # 3. 데이터베이스에서 분류 일치 실적 필터링
+    mechanism_report.append({
+        "text": "동적관입시험(Dynamic Sounding) 및 콘관입시험(CPT)을 주입 전·후로 비교한 통계 분석(paired t-Test) 결과, 원지반 자체의 강성·강도는 유의미하게 변하지 않았습니다. 이는 수지의 에너지가 지반을 다지는 데 쓰이기보다 침하된 구조물을 들어올리는 데 집중된다는 것을 의미하며, 기존 구조물의 하중 분포를 교란하지 않고 안전하게 복원할 수 있음을 뒷받침합니다.",
+        "src": "출처: TU Delft, van Reenen(2006) 6장 (7개 현장 t-Test 검증)"
+    })
+
+    # 3. 실증 데이터 기반 장기 안정성 지표 (부하 조건에 따라 분기)
+    high_load_sectors = {"FACTORY", "AIRPORT", "HIGHWAY"}
+    if sector in high_load_sectors:
+        field_validation = [
+            {"label": "적용 하중 구간", "value": "약 500 kPa (고하중 시설 기준)"},
+            {"label": "50년 후 예상 크리프 변형률", "value": "4% 미만"},
+            {"label": "수지층 5cm 기준 장기 침하 환산", "value": "약 2mm 이내"},
+        ]
+    else:
+        field_validation = [
+            {"label": "적용 하중 구간", "value": "약 100 kPa (일반 건물 하중 기준)"},
+            {"label": "50년 후 예상 크리프 변형률", "value": "1% 미만"},
+            {"label": "수지층 5cm 기준 장기 침하 환산", "value": "0.5~2mm"},
+        ]
+    field_validation.append({"label": "목표 리프팅 높이", "value": f"{settlement:.0f} mm"})
+
+    # 4. 시공 계획 참고 정보 (실증실험 및 시공 매뉴얼 기반 고정값)
+    construction_info = [
+        {"label": "천공 직경", "value": "12 ~ 20 mm"},
+        {"label": "주입 간격", "value": "1 m 간격"},
+        {"label": "팀당 1일 시공량", "value": "약 10 m (깊이 3m 기준)"},
+        {"label": "반응 개시 / 완전 경화", "value": "5~10초 / 30~120초"},
+    ]
+
+    # 5. 데이터베이스에서 분류 일치 실적 필터링
     matched_cases = [r for r in URETEK_RECORDS if r["sector"] == sector]
 
     return jsonify({
         "engineering_data": engineering_data,
         "mechanism_report": mechanism_report,
+        "field_validation": field_validation,
+        "construction_info": construction_info,
         "proven_track_records": matched_cases
     })
 
