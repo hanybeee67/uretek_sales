@@ -288,7 +288,7 @@ HTML_TEMPLATE = """
                         <div class="step-num">01</div>
                         <div class="step-icon"><i class="bi bi-tools"></i></div>
                         <h5>정밀 천공</h5>
-                        <p class="muted mb-0" style="font-size:.9rem;">기초 구조물에 햄머드릴로 직경 16mm 홀을 천공하고 동파이프(Φ12.7mm) 주입관을 삽입합니다. 지반강화 지점은 1.2~2.0m 격자 간격으로 천공합니다.</p>
+                        <p class="muted mb-0" style="font-size:.9rem;">기초·슬래브에 햄머드릴로 직경 16mm 홀을 천공합니다. 침하복원은 관 삽입 없이 그 구멍에 건 인젝터(Gun Injector)로 즉시 주입하며, 지반보강은 동파이프(Φ12.7mm) 주입관을 삽입해 1.2~2.0m 격자 간격의 깊은 지점까지 시공합니다.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -537,7 +537,7 @@ HTML_TEMPLATE = """
                                             <input type="number" class="form-control" id="slabThickness" value="150" min="50" max="1000" step="10">
                                             <span class="input-group-text">mm</span>
                                         </div>
-                                        <div class="form-text">주입관 표준 관입 깊이 산정에 사용됩니다 (슬래브 두께 + 1,000mm)</div>
+                                        <div class="form-text">천공 깊이 산정에 사용됩니다 (관 삽입 없이 슬래브를 관통해 즉시 주입)</div>
                                     </div>
                                 </div>
                                 <div id="step3Reinforcement" class="d-none">
@@ -930,13 +930,14 @@ def diagnostic():
         avg_weight_kg = avg_lift_volume_l / LIFT_TO_RAW_RATIO * RAW_DENSITY_KG_PER_L
         max_weight_kg = max_lift_volume_l / LIFT_TO_RAW_RATIO * RAW_DENSITY_KG_PER_L
         injection_points = max(1, math.ceil(settlement_area / (GRID_SPACING ** 2)))
-        drill_depth = slab_thickness + 1000  # 시방서 2-4④: 주입관은 기초하부에서 1,000mm까지 관입
+        # 침하복원은 대부분 관 삽입 없이 슬래브를 관통 천공한 그 구멍에 건 인젝터(Gun Injector)로 즉시 주입한다.
+        drill_depth = slab_thickness
 
         quantity_estimate = [
             {"label": "예상 필요 원료량 (평균 리프팅 기준, 팽창 반영)", "value": f"약 {avg_weight_kg:,.0f} kg"},
             {"label": "설계 여유 원료량 (최대 리프팅 기준, 팽창 반영)", "value": f"약 {max_weight_kg:,.0f} kg"},
             {"label": "예상 주입공 수 (격자 1.6m 기준)", "value": f"약 {injection_points}개소"},
-            {"label": "예상 천공 깊이", "value": f"{drill_depth:,.0f} mm (슬래브 {slab_thickness:.0f}mm + 관입 1,000mm)"},
+            {"label": "예상 천공 깊이", "value": f"{drill_depth:,.0f} mm (슬래브 관통, 관 삽입 없이 건 인젝터로 즉시 주입)"},
         ]
         field_validation.append({"label": "침하부위 총 넓이", "value": f"{settlement_area:,.0f} ㎡"})
         field_validation.append({"label": "목표 리프팅 높이 (평균/최대)", "value": f"{avg_lift:.0f} / {max_lift:.0f} mm"})
@@ -954,10 +955,16 @@ def diagnostic():
         field_validation.append({"label": "지반보강 필요 총 넓이", "value": f"{reinforce_area:,.0f} ㎡"})
 
     # 5. 표준 시공 정보 (URETEK KOREA 공법 시방서 2024, 2-2·2-4·2-5항 기준 고정값)
+    #    침하복원은 관 삽입 없이 건 인젝터(Gun Injector)로 즉시 주입, 지반보강은 동파이프 주입관을 삽입해 시공
+    if service_type == 'restoration':
+        injection_tool_info = {"label": "주입 방식", "value": "건 인젝터(Gun Injector) 직접 주입, 관 삽입 없음"}
+    else:
+        injection_tool_info = {"label": "주입관 재질", "value": "Φ12.7mm 동파이프"}
+
     construction_info = [
         {"label": "천공 직경", "value": "16 mm (햄머드릴)"},
         {"label": "격자 간격", "value": "1.2 ~ 2.0 m"},
-        {"label": "주입관 재질", "value": "Φ12.7mm 동파이프"},
+        injection_tool_info,
         {"label": "반응 개시 / 강도 90% 도달", "value": "수초 이내 / 15분 이내"},
     ]
 
