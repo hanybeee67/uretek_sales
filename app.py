@@ -1,4 +1,5 @@
 import os
+import math
 from flask import Flask, render_template_string, request, jsonify
 
 app = Flask(__name__)
@@ -24,8 +25,8 @@ HTML_TEMPLATE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URETEK GEOPLUS® | 무굴착 지반 침하 복원 & 리프팅 공법</title>
-    <meta name="description" content="이탈리아 파도바 대학교, 네덜란드 델프트 공과대학교가 검증한 팽창성 폴리머 심층주입공법 URETEK GEOPLUS®. 굴착 없이 하루 만에 침하된 기초를 복원합니다.">
+    <title>우레텍 공법 | 무굴착 지반 침하 복원 & 지반보강 공법</title>
+    <meta name="description" content="이탈리아 파도바 대학교, 네덜란드 델프트 공과대학교가 검증한 팽창성 폴리머 심층주입공법, 우레텍 공법. 굴착 없이 침하된 기초를 복원하고 연약지반을 사전에 보강합니다.">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -123,6 +124,10 @@ HTML_TEMPLATE = """
         .toggle-row{display:flex; align-items:center; justify-content:space-between; border:2px solid var(--line); border-radius:14px; padding:16px 18px;}
         .form-switch .form-check-input{width:2.6em; height:1.4em;}
         .form-check-input:checked{background-color:var(--orange); border-color:var(--orange);}
+        .diag-form .form-control{border:2px solid var(--line); border-radius:10px 0 0 10px; padding:.6rem .8rem; font-weight:600; color:var(--ink);}
+        .diag-form .form-control:focus{border-color:var(--orange); box-shadow:none;}
+        .diag-form .input-group-text{background:var(--orange-soft); border:2px solid var(--line); border-left:none; border-radius:0 10px 10px 0; color:var(--orange-dark); font-weight:700; font-size:.85rem;}
+        .diag-form .form-text{color:var(--muted); font-size:.78rem;}
 
         .result-metric{background:#f8f9fc; border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
         .result-metric .lbl{font-size:.76rem; color:var(--muted); font-weight:700; margin-bottom:4px;}
@@ -151,7 +156,7 @@ HTML_TEMPLATE = """
     <!-- NAV -->
     <nav class="navbar navbar-expand-lg navbar-uretek py-2">
         <div class="container">
-            <a class="brand-mark" href="#home"><span class="dot"></span>URETEK GEOPLUS<sup style="font-size:.6rem;">®</sup></a>
+            <a class="brand-mark" href="#home"><span class="dot"></span>우레텍 공법</a>
             <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
                 <i class="bi bi-list text-white fs-3"></i>
             </button>
@@ -174,7 +179,7 @@ HTML_TEMPLATE = """
                 <div class="col-lg-6">
                     <div class="eyebrow mb-3">무굴착 지반 침하 복원 · 심층주입공법</div>
                     <h1 class="mb-3">지반 침하, <span style="color:var(--orange);">굴착 없이</span><br>하루 만에 되돌립니다</h1>
-                    <p class="lead">URETEK GEOPLUS<sup>®</sup>는 이탈리아 파도바 대학교(University of Padua)와 네덜란드 델프트 공과대학교(TU Delft)가 실증한 팽창성 폴리머 심층주입공법입니다. 건물 사용을 중단하지 않고, 최대 팽창력 10,000&nbsp;kPa의 힘으로 침하된 기초를 정밀하게 원상복원합니다.</p>
+                    <p class="lead">우레텍 공법은 이탈리아 파도바 대학교(University of Padua)와 네덜란드 델프트 공과대학교(TU Delft)가 실증한 팽창성 폴리머 심층주입공법입니다. 건물 사용을 중단하지 않고, 최대 팽창력 10,000&nbsp;kPa의 힘으로 침하된 기초를 정밀하게 원상복원하거나 연약지반을 사전에 보강합니다.</p>
                     <div class="hero-chip-row">
                         <span class="hero-chip"><i class="bi bi-lightning-charge-fill"></i>당일 시공 · 즉시 하중지지</span>
                         <span class="hero-chip"><i class="bi bi-volume-mute-fill"></i>무진동 · 무소음 · 직경 16mm 미세천공</span>
@@ -368,7 +373,7 @@ HTML_TEMPLATE = """
             <div class="section-head center mx-auto">
                 <div class="eyebrow mb-2">검증된 기술력</div>
                 <h2>주장이 아니라, 대학 연구기관의 데이터입니다</h2>
-                <p class="muted mt-2">URETEK GEOPLUS<sup>®</sup>는 이탈리아 파도바 대학교의 실내 재료시험과 네덜란드 델프트 공과대학교의 실물 규모(Full-scale) 현장 실증 실험을 통해 성능이 공개적으로 검증되었습니다.</p>
+                <p class="muted mt-2">우레텍 공법은 이탈리아 파도바 대학교의 실내 재료시험과 네덜란드 델프트 공과대학교의 실물 규모(Full-scale) 현장 실증 실험을 통해 성능이 공개적으로 검증되었습니다.</p>
             </div>
             <div class="row g-4">
                 <div class="col-lg-6">
@@ -414,8 +419,8 @@ HTML_TEMPLATE = """
         <div class="container">
             <div class="section-head center mx-auto">
                 <div class="eyebrow mb-2">AI 현장 진단</div>
-                <h2>4가지만 입력하면, 공법 적용 가능성을 바로 확인합니다</h2>
-                <p class="muted mt-2">현장 조건을 입력하면 파도바 대학교·델프트 공과대학교 데이터를 기반으로 예상 역학 성능과 국내 유사 시공 실적을 즉시 매칭해 드립니다.</p>
+                <h2>공법을 선택하고, 몇 가지만 입력하면 됩니다</h2>
+                <p class="muted mt-2">침하복원과 지반보강 중 필요한 공법을 먼저 선택하면 이후 입력 항목이 자동으로 맞춰집니다. 파도바 대학교·델프트 공과대학교 데이터를 기반으로 예상 물량과 국내 유사 시공 실적을 즉시 확인하세요.</p>
             </div>
 
             <div class="diag-wrap">
@@ -426,20 +431,28 @@ HTML_TEMPLATE = """
                             <p style="color:rgba(255,255,255,.75); font-size:.9rem;">아래 단계를 따라 입력하면 우측(모바일에서는 하단)에 기술 진단 리포트가 자동으로 생성됩니다.</p>
                             <hr style="border-color:rgba(255,255,255,.15);">
                             <div class="d-flex align-items-start gap-2 mb-3">
+                                <i class="bi bi-signpost-split-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">공법 선택</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">침하복원 · 지반보강에 따라 이후 입력 항목이 달라집니다</div></div>
+                            </div>
+                            <div class="d-flex align-items-start gap-2 mb-3">
                                 <i class="bi bi-1-circle-fill mt-1" style="color:var(--orange);"></i>
                                 <div><div class="fw-semibold" style="font-size:.9rem;">현장 분류</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">시설 유형에 따라 하중 조건이 달라집니다</div></div>
                             </div>
                             <div class="d-flex align-items-start gap-2 mb-3">
                                 <i class="bi bi-2-circle-fill mt-1" style="color:var(--orange);"></i>
-                                <div><div class="fw-semibold" style="font-size:.9rem;">지반 유형</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">수지의 확산 방식(간극형/뿌리형)이 결정됩니다</div></div>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">대상 지반</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">수지의 확산 방식(간극형/뿌리형)이 결정됩니다</div></div>
                             </div>
                             <div class="d-flex align-items-start gap-2 mb-3">
                                 <i class="bi bi-3-circle-fill mt-1" style="color:var(--orange);"></i>
-                                <div><div class="fw-semibold" style="font-size:.9rem;">지하수위 조건</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">반응열 분산에 따른 팽창 효율에 영향을 줍니다</div></div>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">상세 조건</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">슬래브 두께(침하복원) 또는 기초 구분(지반보강)</div></div>
+                            </div>
+                            <div class="d-flex align-items-start gap-2 mb-3">
+                                <i class="bi bi-4-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">대상 면적</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">침하부위 또는 보강대상 총 넓이를 입력합니다</div></div>
                             </div>
                             <div class="d-flex align-items-start gap-2 mb-4">
-                                <i class="bi bi-4-circle-fill mt-1" style="color:var(--orange);"></i>
-                                <div><div class="fw-semibold" style="font-size:.9rem;">목표 리프팅 높이</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">주입 물량 및 시공 기간 산정 기준</div></div>
+                                <i class="bi bi-5-circle-fill mt-1" style="color:var(--orange);"></i>
+                                <div><div class="fw-semibold" style="font-size:.9rem;">리프팅 목표 (침하복원)</div><div style="font-size:.8rem; color:rgba(255,255,255,.6);">평균·최대 리프팅 높이로 주입 물량을 산정합니다</div></div>
                             </div>
                             <div class="mt-auto pt-3" style="border-top:1px solid rgba(255,255,255,.15);">
                                 <div style="font-size:.78rem; color:rgba(255,255,255,.55);">본 진단은 공개된 실내·실증 연구 데이터를 기반으로 한 개략 검토이며, 실제 시공 전 정밀 지반조사가 병행됩니다.</div>
@@ -449,6 +462,24 @@ HTML_TEMPLATE = """
                     <div class="col-lg-7">
                         <div class="diag-form">
                             <form id="proposalForm">
+                                <div class="step-label">공법 선택</div>
+                                <div class="row g-2 mb-4" id="serviceGroup">
+                                    <div class="col-6">
+                                        <div class="choice-card active" data-group="service_type" data-value="restoration">
+                                            <i class="bi bi-arrow-up-circle"></i>
+                                            <div class="ct">침하 복원</div>
+                                            <div class="cd">침하된 구조물을 리프팅</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="choice-card" data-group="service_type" data-value="reinforcement">
+                                            <i class="bi bi-shield-check"></i>
+                                            <div class="ct">지반 보강</div>
+                                            <div class="cd">침하 전 사전 보강</div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="step-label">STEP 1 — 현장 분류</div>
                                 <div class="row g-2 mb-4" id="sectorGroup">
                                     <div class="col-6 col-md-3">
@@ -499,25 +530,77 @@ HTML_TEMPLATE = """
                                     </div>
                                 </div>
 
-                                <div class="step-label">STEP 3 — 지하수위 조건</div>
-                                <div class="toggle-row mb-4">
-                                    <div>
-                                        <div class="fw-semibold" style="font-size:.9rem;">지하수위 하부 시공 환경</div>
-                                        <div class="text-muted" style="font-size:.78rem;">해당 시 열확산 보정 로직이 적용됩니다</div>
+                                <div id="step3Restoration">
+                                    <div class="step-label">STEP 3 — 슬래브 두께</div>
+                                    <div class="mb-4">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="slabThickness" value="150" min="50" max="1000" step="10">
+                                            <span class="input-group-text">mm</span>
+                                        </div>
+                                        <div class="form-text">주입관 표준 관입 깊이 산정에 사용됩니다 (슬래브 두께 + 1,000mm)</div>
                                     </div>
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" type="checkbox" id="groundwater" style="width:3em; height:1.6em;">
+                                </div>
+                                <div id="step3Reinforcement" class="d-none">
+                                    <div class="step-label">STEP 3 — 기초 구분</div>
+                                    <div class="row g-2 mb-4">
+                                        <div class="col-4">
+                                            <div class="choice-card active" data-group="foundation_type" data-value="isolated">
+                                                <i class="bi bi-columns-gap"></i>
+                                                <div class="ct">단독기초</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="choice-card" data-group="foundation_type" data-value="strip">
+                                                <i class="bi bi-distribute-vertical"></i>
+                                                <div class="ct">줄기초</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="choice-card" data-group="foundation_type" data-value="mat">
+                                                <i class="bi bi-grid-3x3-gap"></i>
+                                                <div class="ct">바닥기초</div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="step-label">STEP 4 — 목표 복원·리프팅 높이</div>
-                                <div class="mb-4">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-muted" style="font-size:.85rem;">1mm</span>
-                                        <span class="fw-bold" style="color:var(--orange); font-size:1.1rem;" id="settlementVal">20mm</span>
-                                        <span class="text-muted" style="font-size:.85rem;">100mm</span>
+                                <div id="step4Restoration">
+                                    <div class="step-label">STEP 4 — 침하부위 총 넓이</div>
+                                    <div class="mb-4">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="settlementArea" value="20" min="1" max="5000" step="1">
+                                            <span class="input-group-text">㎡</span>
+                                        </div>
                                     </div>
-                                    <input type="range" class="form-range" id="settlement" min="1" max="100" value="20">
+                                </div>
+                                <div id="step4Reinforcement" class="d-none">
+                                    <div class="step-label">STEP 4 — 지반보강 필요 총 넓이</div>
+                                    <div class="mb-4">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="reinforceArea" value="30" min="1" max="5000" step="1">
+                                            <span class="input-group-text">㎡</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="step5Restoration">
+                                    <div class="step-label">STEP 5 — 평균 및 최대 리프팅 높이</div>
+                                    <div class="row g-2 mb-4">
+                                        <div class="col-6">
+                                            <div class="form-text mb-1">평균 리프팅</div>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" id="avgLift" value="15" min="1" max="150" step="1">
+                                                <span class="input-group-text">mm</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-text mb-1">최대 리프팅</div>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" id="maxLift" value="25" min="1" max="200" step="1">
+                                                <span class="input-group-text">mm</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <button type="button" class="btn btn-cta w-100 py-3" onclick="runDiagnostic()">
@@ -532,10 +615,11 @@ HTML_TEMPLATE = """
             <!-- RESULTS -->
             <div id="resultContainer" class="mt-4" style="display:none;">
                 <div class="diag-wrap p-4 p-lg-5">
-                    <div class="d-flex align-items-center gap-2 mb-4">
+                    <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
                         <i class="bi bi-clipboard2-check-fill" style="color:var(--orange); font-size:1.4rem;"></i>
                         <h4 class="fw-bold mb-0">기술 진단 리포트</h4>
-                        <span class="badge-sector ms-auto" id="echoSector"></span>
+                        <span class="badge-sector ms-auto" id="echoService"></span>
+                        <span class="badge-sector" id="echoSector"></span>
                     </div>
 
                     <h6 class="fw-bold mb-3">① 역학 성능 진단 <span class="text-muted fw-normal" style="font-size:.75rem;">(Padua University 실내시험 기반)</span></h6>
@@ -547,10 +631,13 @@ HTML_TEMPLATE = """
                     <h6 class="fw-bold mb-3">③ 실증 데이터 기반 장기 안정성 <span class="text-muted fw-normal" style="font-size:.75rem;">(TU Delft, 2006)</span></h6>
                     <div class="row g-3 mb-4" id="fieldGrid"></div>
 
-                    <h6 class="fw-bold mb-3">④ 예상 시공 정보</h6>
+                    <h6 class="fw-bold mb-3">④ 예상 물량 산정</h6>
+                    <div class="row g-3 mb-4" id="qtyGrid"></div>
+
+                    <h6 class="fw-bold mb-3">⑤ 표준 시공 정보</h6>
                     <div class="row g-3 mb-4" id="constructionGrid"></div>
 
-                    <h6 class="fw-bold mb-3">⑤ 입증된 국내 유사 시공 실적</h6>
+                    <h6 class="fw-bold mb-3">⑥ 입증된 국내 유사 시공 실적</h6>
                     <div id="cases_list"></div>
                 </div>
             </div>
@@ -567,8 +654,8 @@ HTML_TEMPLATE = """
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <div class="brand-mark mb-2">URETEK GEOPLUS<sup style="font-size:.6rem;">®</sup></div>
-                    <p style="font-size:.85rem;">굴착 없이 하루 만에 침하된 지반과 기초를 복원하는 팽창성 폴리머 심층주입공법입니다.</p>
+                    <div class="brand-mark mb-2">우레텍 공법</div>
+                    <p style="font-size:.85rem;">굴착 없이 침하된 지반과 기초를 복원하고, 연약지반을 사전에 보강하는 팽창성 폴리머 심층주입공법입니다.</p>
                 </div>
                 <div class="col-lg-4">
                     <h6>참고 문헌</h6>
@@ -597,6 +684,17 @@ HTML_TEMPLATE = """
     <script>
         let selectedSector = 'FACTORY';
         let selectedSoil = 'granular';
+        let selectedService = 'restoration';
+        let selectedFoundation = 'isolated';
+
+        function toggleServiceSteps() {
+            const isRestoration = selectedService === 'restoration';
+            document.getElementById('step3Restoration').classList.toggle('d-none', !isRestoration);
+            document.getElementById('step3Reinforcement').classList.toggle('d-none', isRestoration);
+            document.getElementById('step4Restoration').classList.toggle('d-none', !isRestoration);
+            document.getElementById('step4Reinforcement').classList.toggle('d-none', isRestoration);
+            document.getElementById('step5Restoration').classList.toggle('d-none', !isRestoration);
+        }
 
         document.querySelectorAll('.choice-card').forEach(card => {
             card.addEventListener('click', () => {
@@ -605,30 +703,40 @@ HTML_TEMPLATE = """
                 card.classList.add('active');
                 if (group === 'sector') selectedSector = card.dataset.value;
                 if (group === 'soil_type') selectedSoil = card.dataset.value;
+                if (group === 'foundation_type') selectedFoundation = card.dataset.value;
+                if (group === 'service_type') {
+                    selectedService = card.dataset.value;
+                    toggleServiceSteps();
+                }
             });
         });
 
-        const settlementInput = document.getElementById('settlement');
-        settlementInput.addEventListener('input', () => {
-            document.getElementById('settlementVal').innerText = settlementInput.value + 'mm';
-        });
-
         const sectorLabels = {FACTORY: '공장·물류창고', BUILDING: '건물 기초', HIGHWAY: '도로·교량', AIRPORT: '공항 활주로'};
+        const serviceLabels = {restoration: '침하 복원', reinforcement: '지반 보강'};
 
         function runDiagnostic() {
-            const groundwater = document.getElementById('groundwater').checked;
-            const settlement = settlementInput.value;
+            const payload = { service_type: selectedService, sector: selectedSector, soil_type: selectedSoil };
+            if (selectedService === 'restoration') {
+                payload.slab_thickness = document.getElementById('slabThickness').value;
+                payload.settlement_area = document.getElementById('settlementArea').value;
+                payload.avg_lift = document.getElementById('avgLift').value;
+                payload.max_lift = document.getElementById('maxLift').value;
+            } else {
+                payload.foundation_type = selectedFoundation;
+                payload.reinforce_area = document.getElementById('reinforceArea').value;
+            }
 
             fetch('/api/diagnostic', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sector: selectedSector, soil_type: selectedSoil, groundwater, settlement })
+                body: JSON.stringify(payload)
             })
             .then(res => res.json())
             .then(data => {
                 document.getElementById('emptyNotice').style.display = 'none';
                 document.getElementById('resultContainer').style.display = 'block';
                 document.getElementById('echoSector').innerText = sectorLabels[selectedSector];
+                document.getElementById('echoService').innerText = serviceLabels[selectedService];
 
                 // Engineering data grid
                 let engHtml = '';
@@ -663,6 +771,19 @@ HTML_TEMPLATE = """
                         </div>`;
                 });
                 document.getElementById('fieldGrid').innerHTML = fieldHtml;
+
+                // Quantity estimate
+                let qtyHtml = '';
+                data.quantity_estimate.forEach(q => {
+                    qtyHtml += `
+                        <div class="col-md-3 col-6">
+                            <div class="result-metric text-center">
+                                <div class="val" style="font-size:1rem;">${q.value}</div>
+                                <div class="lbl mt-1">${q.label}</div>
+                            </div>
+                        </div>`;
+                });
+                document.getElementById('qtyGrid').innerHTML = qtyHtml;
 
                 // Construction info
                 let ciHtml = '';
@@ -711,10 +832,9 @@ def index():
 @app.route('/api/diagnostic', methods=['POST'])
 def diagnostic():
     data = request.json
+    service_type = data.get('service_type', 'restoration')  # restoration(침하복원) | reinforcement(지반보강)
     sector = data.get('sector')
     soil_type = data.get('soil_type')
-    groundwater = data.get('groundwater', False)
-    settlement = float(data.get('settlement', 20))
 
     # 1. 파도바 대학교(University of Padua, IMAGE Dept.) 실험식 기반 물리계수 계산
     #    출처: Uretek Geoplus Technical Notes, Part 2 (55개 샘플 압축시험, 14개 샘플 인장시험 회귀식)
@@ -751,24 +871,19 @@ def diagnostic():
         "src": "출처: TU Delft, van Reenen(2006) 7.1~7.2장 (굴착 단면 실측 검증)"
     })
 
-    if groundwater:
+    if service_type == 'restoration':
         mechanism_report.append({
-            "text": "지하수위 하부 시공: 반응열이 지하수로 빠르게 분산되어 팽창력이 다소 감소하고 균열면이 얇아지는 경향이 있습니다. 다만 실증실험에서 리프팅 자체의 안정성은 유지되었으며, 과잉간극수압 발생 여부를 레이저 변위계로 실시간 모니터링해 정밀 보정합니다.",
-            "src": "출처: TU Delft, van Reenen(2006) 5.2장, 7.1.4절"
+            "text": "실물 규모 실증실험 결과, 주입된 수지 부피 대비 기초 자체 리프팅 효율은 27%이며, 기초 주변 지반의 융기까지 포함하면 실질적으로 주입 부피 대부분(최대 100%)이 유효하게 리프팅에 사용됨을 확인했습니다. 아래 예상 물량은 이 효율을 기준으로 산정되었습니다.",
+            "src": "출처: TU Delft, van Reenen(2006) 9장, 표 9.1"
         })
     else:
         mechanism_report.append({
-            "text": "지하수위 상부 건조 지반: 반응열 손실이 없어 팽창 효율이 최대화되며, 목표 리프트 달성에 필요한 주입량이 상대적으로 감소합니다.",
-            "src": "출처: TU Delft, van Reenen(2006) 7.1.4절"
+            "text": "지반보강은 침하가 발생하기 전 연약지반의 지지력과 전단강도를 사전에 강화하여, 향후 침하 발생과 복원 공사 비용을 예방하는 효과가 있습니다. 대상 면적 전반에 격자형으로 주입해 지내력을 균등하게 향상시킵니다.",
+            "src": "출처: URETEK KOREA 공법 시방서(2024) 1-1항"
         })
 
     mechanism_report.append({
-        "text": "실물 규모 실증실험 결과, 주입된 수지 부피 대비 기초 자체 리프팅 효율은 27%이며, 기초 주변 지반의 융기까지 포함하면 실질적으로 주입 부피 대부분(최대 100%)이 유효하게 리프팅에 사용됨을 확인했습니다. 즉, 수지 손실이 사실상 발생하지 않습니다.",
-        "src": "출처: TU Delft, van Reenen(2006) 9장, 표 9.1"
-    })
-
-    mechanism_report.append({
-        "text": "물질 주입 전·후 Dynamic Penetrometer Test(DPT, 동적관입시험)로 원지반의 강성·강도 변화를 비교 검증합니다. 실증실험에서는 유의미한 변화가 나타나지 않았는데, 이는 수지의 에너지가 지반을 다지는 데 쓰이기보다 침하된 구조물을 들어올리는 데 집중된다는 것을 의미하며, 기존 구조물의 하중 분포를 교란하지 않고 안전하게 복원할 수 있음을 뒷받침합니다.",
+        "text": "물질 주입 전·후 Dynamic Penetrometer Test(DPT, 동적관입시험)로 원지반의 강성·강도 변화를 비교 검증합니다. 실증실험에서는 유의미한 변화가 나타나지 않았는데, 이는 수지의 에너지가 지반을 다지는 데 쓰이기보다 구조물을 들어올리거나 지지력을 보강하는 데 집중된다는 것을 의미하며, 기존 구조물의 하중 분포를 교란하지 않고 안전하게 시공할 수 있음을 뒷받침합니다.",
         "src": "출처: URETEK KOREA 공법 시방서(2024) 2-7항, TU Delft van Reenen(2006) 6장"
     })
 
@@ -786,23 +901,66 @@ def diagnostic():
             {"label": "50년 후 예상 크리프 변형률", "value": "1% 미만"},
             {"label": "수지층 5cm 기준 장기 침하 환산", "value": "0.5~2mm"},
         ]
-    field_validation.append({"label": "목표 리프팅 높이", "value": f"{settlement:.0f} mm"})
 
-    # 4. 시공 계획 참고 정보 (URETEK KOREA 공법 시방서 2024, 2-2·2-4·2-5항 기준 고정값)
+    # 4. 서비스 유형별 예상 물량 산정
+    #    격자 간격은 URETEK KOREA 공법 시방서(2024) 2-2⑥ 1.2~2.0m 범위의 중간값을 표준 가정으로 사용
+    GRID_SPACING = 1.6
+    LIFT_EFFICIENCY = 0.27  # 기초 리프팅 효율, TU Delft van Reenen(2006) 9장 표 9.1
+    FOUNDATION_LABELS = {"isolated": "단독기초", "strip": "줄기초", "mat": "바닥기초"}
+    PATTERN_NOTES = {
+        "isolated": "기둥·독립기초 하부에 점형 집중 배치",
+        "strip": "줄기초 선형을 따라 1.2~2.0m 간격 열(列)형 배치",
+        "mat": "바닥·매트기초 전면에 균등 격자형 배치",
+    }
+
+    if service_type == 'restoration':
+        slab_thickness = float(data.get('slab_thickness', 150) or 150)
+        settlement_area = float(data.get('settlement_area', 20) or 20)
+        avg_lift = float(data.get('avg_lift', 15) or 15)
+        max_lift = max(float(data.get('max_lift', 25) or 25), avg_lift)
+
+        avg_volume_l = settlement_area * (avg_lift / 1000) / LIFT_EFFICIENCY * 1000
+        max_volume_l = settlement_area * (max_lift / 1000) / LIFT_EFFICIENCY * 1000
+        injection_points = max(1, math.ceil(settlement_area / (GRID_SPACING ** 2)))
+        drill_depth = slab_thickness + 1000  # 시방서 2-4④: 주입관은 기초하부에서 1,000mm까지 관입
+
+        quantity_estimate = [
+            {"label": "예상 필요 주입량 (평균 리프팅 기준)", "value": f"약 {avg_volume_l:,.0f} L"},
+            {"label": "설계 여유 주입량 (최대 리프팅 기준)", "value": f"약 {max_volume_l:,.0f} L"},
+            {"label": "예상 주입공 수 (격자 1.6m 기준)", "value": f"약 {injection_points}개소"},
+            {"label": "예상 천공 깊이", "value": f"{drill_depth:,.0f} mm (슬래브 {slab_thickness:.0f}mm + 관입 1,000mm)"},
+        ]
+        field_validation.append({"label": "침하부위 총 넓이", "value": f"{settlement_area:,.0f} ㎡"})
+        field_validation.append({"label": "목표 리프팅 높이 (평균/최대)", "value": f"{avg_lift:.0f} / {max_lift:.0f} mm"})
+    else:
+        foundation_type = data.get('foundation_type', 'isolated')
+        reinforce_area = float(data.get('reinforce_area', 30) or 30)
+        injection_points = max(1, math.ceil(reinforce_area / (GRID_SPACING ** 2)))
+
+        quantity_estimate = [
+            {"label": "적용 기초 유형", "value": FOUNDATION_LABELS.get(foundation_type, foundation_type)},
+            {"label": "배치 패턴", "value": PATTERN_NOTES.get(foundation_type, "")},
+            {"label": "예상 주입공 수 (격자 1.6m 기준)", "value": f"약 {injection_points}개소"},
+            {"label": "예상 천공 깊이", "value": "기초 저면까지 + 관입 1,000mm (표준)"},
+        ]
+        field_validation.append({"label": "지반보강 필요 총 넓이", "value": f"{reinforce_area:,.0f} ㎡"})
+
+    # 5. 표준 시공 정보 (URETEK KOREA 공법 시방서 2024, 2-2·2-4·2-5항 기준 고정값)
     construction_info = [
         {"label": "천공 직경", "value": "16 mm (햄머드릴)"},
-        {"label": "천공 간격", "value": "1.2 ~ 2.0 m (격자형)"},
-        {"label": "주입관 관입 깊이", "value": "표준 1,000mm (최대 9m)"},
+        {"label": "격자 간격", "value": "1.2 ~ 2.0 m"},
+        {"label": "주입관 재질", "value": "Φ12.7mm 동파이프"},
         {"label": "반응 개시 / 강도 90% 도달", "value": "수초 이내 / 15분 이내"},
     ]
 
-    # 5. 데이터베이스에서 분류 일치 실적 필터링
+    # 6. 데이터베이스에서 분류 일치 실적 필터링
     matched_cases = [r for r in URETEK_RECORDS if r["sector"] == sector]
 
     return jsonify({
         "engineering_data": engineering_data,
         "mechanism_report": mechanism_report,
         "field_validation": field_validation,
+        "quantity_estimate": quantity_estimate,
         "construction_info": construction_info,
         "proven_track_records": matched_cases
     })
