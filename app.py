@@ -873,8 +873,8 @@ def diagnostic():
 
     if service_type == 'restoration':
         mechanism_report.append({
-            "text": "실물 규모 실증실험 결과, 주입된 수지 부피 대비 기초 자체 리프팅 효율은 27%이며, 기초 주변 지반의 융기까지 포함하면 실질적으로 주입 부피 대부분(최대 100%)이 유효하게 리프팅에 사용됨을 확인했습니다. 아래 예상 물량은 이 효율을 기준으로 산정되었습니다.",
-            "src": "출처: TU Delft, van Reenen(2006) 9장, 표 9.1"
+            "text": "주입된 2액형 원료는 지중에서 반응하며 평균 약 5배 팽창합니다(원료 비중 약 1,000kg/㎥ → 경화 후 평균 비중 200kg/㎥). 실물 규모 실증실험에서 팽창된 수지 부피 대비 기초 자체 리프팅 부피의 비율은 약 5%로 측정되었으며, 아래 예상 원료량은 이 팽창율과 리프팅 비율을 함께 반영해 산정한 중량(kg) 기준입니다.",
+            "src": "출처: TU Delft, van Reenen(2006) 8.2절(팽창율), 9장 표 9.1(리프팅 비율)"
         })
     else:
         mechanism_report.append({
@@ -905,7 +905,11 @@ def diagnostic():
     # 4. 서비스 유형별 예상 물량 산정
     #    격자 간격은 URETEK KOREA 공법 시방서(2024) 2-2⑥ 1.2~2.0m 범위의 중간값을 표준 가정으로 사용
     GRID_SPACING = 1.6
-    LIFT_EFFICIENCY = 0.27  # 기초 리프팅 효율, TU Delft van Reenen(2006) 9장 표 9.1
+    AVG_EXPANSION_RATIO = 5    # 평균 팽창율: 원료 비중(약 1,000kg/㎥) ÷ 경화 후 평균 비중(200kg/㎥), TU Delft van Reenen(2006) 8.2절
+    LIFT_TO_EXPANDED_RATIO = 0.05  # 기초 리프팅 부피 : 팽창 후 수지 부피, TU Delft van Reenen(2006) 9장 표 9.1
+    RAW_DENSITY_KG_PER_L = 1.0     # 미반응 원료(2액형) 비중, 물과 유사 — Uretek Geoplus 기술문서/시방서 1-1항
+    # 원료 필요량(kg) = 목표 리프팅 부피(L) ÷ (팽창 전 리프팅 비율 × 평균 팽창율) × 원료 비중
+    LIFT_TO_RAW_RATIO = LIFT_TO_EXPANDED_RATIO * AVG_EXPANSION_RATIO  # ≈ 0.25
     FOUNDATION_LABELS = {"isolated": "단독기초", "strip": "줄기초", "mat": "바닥기초"}
     PATTERN_NOTES = {
         "isolated": "기둥·독립기초 하부에 점형 집중 배치",
@@ -919,14 +923,17 @@ def diagnostic():
         avg_lift = float(data.get('avg_lift', 15) or 15)
         max_lift = max(float(data.get('max_lift', 25) or 25), avg_lift)
 
-        avg_volume_l = settlement_area * (avg_lift / 1000) / LIFT_EFFICIENCY * 1000
-        max_volume_l = settlement_area * (max_lift / 1000) / LIFT_EFFICIENCY * 1000
+        # 리프팅 목표 부피(L) = 면적(㎡) × 높이(mm) — 1㎡×1mm = 1L
+        avg_lift_volume_l = settlement_area * avg_lift
+        max_lift_volume_l = settlement_area * max_lift
+        avg_weight_kg = avg_lift_volume_l / LIFT_TO_RAW_RATIO * RAW_DENSITY_KG_PER_L
+        max_weight_kg = max_lift_volume_l / LIFT_TO_RAW_RATIO * RAW_DENSITY_KG_PER_L
         injection_points = max(1, math.ceil(settlement_area / (GRID_SPACING ** 2)))
         drill_depth = slab_thickness + 1000  # 시방서 2-4④: 주입관은 기초하부에서 1,000mm까지 관입
 
         quantity_estimate = [
-            {"label": "예상 필요 주입량 (평균 리프팅 기준)", "value": f"약 {avg_volume_l:,.0f} L"},
-            {"label": "설계 여유 주입량 (최대 리프팅 기준)", "value": f"약 {max_volume_l:,.0f} L"},
+            {"label": "예상 필요 원료량 (평균 리프팅 기준, 팽창 반영)", "value": f"약 {avg_weight_kg:,.0f} kg"},
+            {"label": "설계 여유 원료량 (최대 리프팅 기준, 팽창 반영)", "value": f"약 {max_weight_kg:,.0f} kg"},
             {"label": "예상 주입공 수 (격자 1.6m 기준)", "value": f"약 {injection_points}개소"},
             {"label": "예상 천공 깊이", "value": f"{drill_depth:,.0f} mm (슬래브 {slab_thickness:.0f}mm + 관입 1,000mm)"},
         ]
