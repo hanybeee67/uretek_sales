@@ -74,14 +74,16 @@ HTML_TEMPLATE = """
         .source-tag{display:inline-flex; align-items:center; gap:6px; font-size:.72rem; color:rgba(255,255,255,.55); margin-top:18px;}
 
         /* WHY / COMPARISON */
-        .compare-table{width:100%; border-collapse:separate; border-spacing:0; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(15,30,60,.06);}
-        .compare-table th, .compare-table td{padding:16px 18px; font-size:.92rem; border-bottom:1px solid var(--line);}
+        .compare-table{width:100%; min-width:680px; border-collapse:separate; border-spacing:0; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(15,30,60,.06);}
+        .compare-table th, .compare-table td{padding:16px 18px; font-size:.92rem; border-bottom:1px solid var(--line); white-space:normal;}
         .compare-table thead th{background:var(--navy); color:#fff; font-weight:700; font-size:.85rem;}
-        .compare-table th:first-child, .compare-table td:first-child{text-align:left; font-weight:700; color:var(--ink); width:26%;}
+        .compare-table th:first-child, .compare-table td:first-child{text-align:left; font-weight:700; color:var(--ink); width:22%;}
+        .compare-table thead th:first-child{color:#fff;}
         .compare-table td{text-align:center; color:var(--muted);}
         .compare-table td.win{color:var(--ok); font-weight:700; background:#f2fbf7;}
         .compare-table tr:last-child td{border-bottom:none;}
         .compare-table .col-u{color:var(--orange);}
+        .table-responsive{-webkit-overflow-scrolling:touch;}
 
         /* HOW IT WORKS */
         .step-card{background:#fff; border-radius:20px; padding:28px 26px; height:100%; box-shadow:0 8px 24px rgba(15,30,60,.05); border:1px solid var(--line); position:relative;}
@@ -158,7 +160,7 @@ HTML_TEMPLATE = """
                     <li class="nav-item"><a class="nav-link nav-link-u" href="#why">왜 우레텍인가</a></li>
                     <li class="nav-item"><a class="nav-link nav-link-u" href="#how">공법 원리</a></li>
                     <li class="nav-item"><a class="nav-link nav-link-u" href="#proof">검증 데이터</a></li>
-                    <li class="nav-item"><a class="nav-link nav-link-u" href="#cases">시공 실적</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-u" href="#diagnosis">시공 실적</a></li>
                 </ul>
                 <a href="#diagnosis" class="btn btn-cta">무료 현장 진단 시작</a>
             </div>
@@ -402,26 +404,6 @@ HTML_TEMPLATE = """
                         <div class="proof-stat"><span>지반 강성 변화</span><span class="v">유의미한 변화 없음(안정)</span></div>
                         <div class="cite">3개 실물 테스트베드(장기/단기/기준) 구축, 동적관입시험·CPT·굴착단면분석·크리프시험으로 교차검증. <br>출처: "Uretek Deep Injection Method" M.Sc. Thesis, TU Delft, 2006.</div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CASES teaser handled inside diagnosis results, but add quick static count strip -->
-    <section class="section" style="background:#fff; padding-top:0;" id="cases">
-        <div class="container">
-            <div class="row g-4 text-center">
-                <div class="col-6 col-md-3">
-                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">4대</div><div class="lbl">시공 분야 (공장·건물·도로·공항)</div></div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">1975~</div><div class="lbl">공법 개발 및 50년 실적 축적</div></div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">1일</div><div class="lbl">일반 현장 평균 시공 소요기간</div></div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="stat-mini" style="background:var(--orange-soft); border:1px solid #f5d9c8;"><div class="num" style="color:var(--navy);">10년+</div><div class="lbl">시공 결과 안정성 보증</div></div>
                 </div>
             </div>
         </div>
