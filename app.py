@@ -632,7 +632,8 @@ HTML_TEMPLATE = """
                     <div class="row g-3 mb-4" id="fieldGrid"></div>
 
                     <h6 class="fw-bold mb-3">④ 예상 물량 산정</h6>
-                    <div class="row g-3 mb-4" id="qtyGrid"></div>
+                    <div class="row g-3 mb-2" id="qtyGrid"></div>
+                    <div class="mb-4" style="font-size:.8rem; color:var(--muted);"><i class="bi bi-info-circle-fill" style="color:var(--orange);"></i>&nbsp; 위 수치는 입력값 기준 개략 추정치이며, 정확한 물량은 항상 사전 지내력조사(DPT) 후 정확한 물질 소모량이 산출됩니다.</div>
 
                     <h6 class="fw-bold mb-3">⑤ 표준 시공 정보</h6>
                     <div class="row g-3 mb-4" id="constructionGrid"></div>
